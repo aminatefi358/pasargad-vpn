@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16070d">
+<title>پارسگاد VPN | فروشگاه</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#10070c;--panel:#1d0d15;--red:#a7193e;
+ --gold:#e8bd71;--text:#fff3e7;--muted:#b99ca7;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#461225,#10070c 65%);
+ color:var(--text);font-family:Vazirmatn,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+.snow{position:fixed;top:-20px;color:#fff;
+ animation:fall linear infinite;pointer-events:none;z-index:20}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{text-align:center;padding:30px 16px 18px}
+.logo{
+ width:76px;height:76px;margin:auto;border-radius:25px;
+ display:grid;place-items:center;font-size:38px;
+ background:linear-gradient(145deg,#c52c50,#580b25);
+ box-shadow:0 0 35px #d52b5050;
+ border:1px solid var(--gold)
+}
+h1{font-size:25px;margin:12px 0 2px;color:var(--gold)}
+.sub{color:var(--muted);font-size:12px}
+.banner{
+ margin:12px 15px;padding:18px;border-radius:20px;
+ background:linear-gradient(120deg,#75132f,#260b19);
+ border:1px solid #a34a59;
+}
+.banner h2{margin:0 0 8px;font-size:18px}
+.banner p{font-size:12px;color:#f3cbd3;margin:0}
+.stats{display:flex;justify-content:space-around;margin-top:16px}
+.stat{text-align:center;font-size:12px}
+.stat b{display:block;color:var(--gold);font-size:17px}
+.container{padding:10px 15px 100px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+.section-title h3{margin:0;font-size:16px}
+.gold{color:var(--gold)}
+.search{
+ width:100%;padding:14px;border:1px solid #512437;
+ border-radius:14px;background:#1d0d15;color:white;
+ font:inherit;outline:none;
+}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{
+ white-space:nowrap;border:1px solid #583044;background:#200e19;
+ color:#f6dbe2;padding:9px 14px;border-radius:30px;
+ font-family:inherit;cursor:pointer
+}
+.chip.active{background:#a7193e;border-color:var(--gold)}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
+ background:linear-gradient(150deg,#2c101e,#190b13);
+ border:1px solid #593044;border-radius:17px;padding:14px;
+ position:relative;min-width:0;
+}
+.card .emoji{font-size:28px}
+.card h4{margin:8px 0 4px;font-size:14px}
+.card p{font-size:11px;color:var(--muted);margin:4px 0 12px}
+.price{color:var(--gold);font-weight:900;font-size:15px}
+.old{color:#8f7882;text-decoration:line-through;font-size:10px}
+.btn{
+ border:0;border-radius:12px;padding:11px 9px;
+ background:linear-gradient(120deg,#d43b5b,#921334);
+ color:white;font:inherit;font-weight:700;cursor:pointer;
+}
+.card .btn{width:100%;margin-top:12px;font-size:12px}
+button:active{transform:scale(.97)}
+.heart{position:absolute;left:10px;top:10px;border:0;background:none;color:#ff8da7;font-size:20px}
+.panel{
+ background:#1b0c14;border:1px solid #563044;
+ padding:16px;border-radius:17px;margin-top:16px;
+}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input{font-family:inherit}
+input.promo{width:65%;padding:10px;border-radius:10px;border:1px solid #593044;background:#10070c;color:white}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:30;
+ display:flex;justify-content:space-around;
+ background:#170a12ee;border-top:1px solid #603044;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ backdrop-filter:blur(15px)
+}
+.nav button{background:none;border:0;color:#d9bdc7;font:11px Vazirmatn;cursor:pointer}
+.nav span{display:block;font-size:20px;margin-bottom:3px}
+.nav button.active{color:var(--gold)}
+.hidden{display:none!important}
+.toast{
+ position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
+ background:#3c1729;padding:12px 20px;border-radius:12px;
+ border:1px solid var(--gold);z-index:50;font-size:12px;
+ white-space:nowrap
+}
+.modal{
+ position:fixed;inset:0;background:#000b;z-index:40;
+ display:flex;align-items:center;justify-content:center;padding:20px
+}
+.modalbox{background:#230e19;border:1px solid var(--gold);border-radius:20px;padding:22px;width:100%;max-width:380px}
+.modalbox h3{color:var(--gold)}
+.modalbox button{margin-top:12px;width:100%}
+footer{text-align:center;color:#8f7781;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🍉</div>
+ <h1>PASARGAD VPN</h1>
+ <div class="sub">فروشگاه اختصاصی کانفیگ و اشتراک</div>
+</header>
+
+<div class="banner">
+ <h2>🍎 شب یلدای پارسگاد</h2>
+ <p>با پارسگاد، انتخاب اشتراک آسان‌تر از همیشه است.</p>
+ <div class="stats">
+  <div class="stat"><b>۲۴/۷</b>پشتیبانی</div>
+  <div class="stat"><b>امن</b>سفارش</div>
+  <div class="stat"><b>سریع</b>تحویل</div>
+ </div>
+</div>
+
+<main class="container">
+ <div class="section-title">
+  <h3>🛍 فروشگاه کانفیگ</h3>
+  <span class="gold" id="cartCount">سبد خرید: ۰</span>
+ </div>
+
+ <input class="search" id="search" placeholder="🔎 جستجوی محصول...">
+
+ <div class="categories" id="categories">
+  <button class="chip active" data-cat="all">همه</button>
+  <button class="chip" data-cat="one">یک ماهه</button>
+  <button class="chip" data-cat="three">سه ماهه</button>
+  <button class="chip" data-cat="six">شش ماهه</button>
+  <button class="chip" data-cat="special">ویژه</button>
+ </div>
+
+ <div class="row">
+  <span class="sub">محصولات موجود</span>
+  <select id="sort" style="background:#200e19;color:white;border:1px solid #593044;padding:8px;border-radius:9px;font-family:inherit">
+   <option value="default">پیش‌فرض</option>
+   <option value="low">ارزان‌ترین</option>
+   <option value="high">گران‌ترین</option>
+  </select>
+ </div>
+ <div class="products" id="products"></div>
+
+ <div class="section-title"><h3>❤️ علاقه‌مندی‌ها</h3></div>
+ <div class="panel" id="favorites">هنوز محصولی انتخاب نکرده‌اید.</div>
+
+ <div class="section-title"><h3>🛒 سبد خرید</h3></div>
+ <div class="panel">
+  <div id="cartItems">سبد خرید خالی است.</div>
+  <div class="row" style="margin-top:15px">
+   <b>مبلغ کل:</b><strong class="gold" id="total">۰ تومان</strong>
+  </div>
+  <div class="row" style="margin-top:13px">
+   <input class="promo" id="promo" placeholder="کد تخفیف">
+   <button class="btn" onclick="applyPromo()">اعمال کد</button>
+  </div>
+  <button class="btn" style="width:100%;margin-top:15px" onclick="checkout()">ثبت سفارش و خرید</button>
+ </div>
+
+ <div class="section-title"><h3>🎁 پیشنهاد ویژه</h3></div>
+ <div class="panel">
+  <h3 class="gold">یلدای پارسگاد</h3>
+  <p class="sub">برای دریافت پیشنهادهای فروش ویژه، به ربات ما مراجعه کنید.</p>
+  <button class="btn" onclick="openBot()">مشاهده پیشنهادها</button>
+ </div>
+
+ <div class="section-title"><h3>❓ سؤالات متداول</h3></div>
+ <div class="panel">
+  <details><summary>چطور خرید کنم؟</summary><p class="sub">محصول را انتخاب کنید و ثبت سفارش را بزنید.</p></details>
+  <hr style="border-color:#593044">
+  <details><summary>کانفیگ را چطور دریافت کنم؟</summary><p class="sub">پس از تأیید پرداخت، ربات کانفیگ را تحویل می‌دهد.</p></details>
+  <hr style="border-color:#593044">
+  <details><summary>چطور پشتیبانی بگیرم؟</summary><p class="sub">از بخش پشتیبانی با ما ارتباط بگیرید.</p></details>
+ </div>
+</main>
+
+<nav class="nav">
+ <button class="active" onclick="goTop()"><span>🏠</span>خانه</button>
+ <button onclick="showCart()"><span>🛒</span>سبد خرید</button>
+ <button onclick="showFavorites()"><span>❤️</span>علاقه‌مندی</button>
+ <button onclick="openBot()"><span>👤</span>حساب من</button>
+ <button onclick="support()"><span>🎧</span>پشتیبانی</button>
+</nav>
+
+<footer>© PASARGAD VPN | تمام حقوق محفوظ است 🍉</footer>
+<div id="toast" class="toast hidden"></div>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+ <div class="modalbox" id="modalContent"></div>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const BOT_USERNAME="YOUR_BOT_USERNAME";
+const SUPPORT_USERNAME="YOUR_SUPPORT_USERNAME";
+
+const products=[
+ {id:1,name:"اشتراک اقتصادی",cat:"one",price:89000,old:120000,emoji:"🍎",desc:"اشتراک یک ماهه"},
+ {id:2,name:"اشتراک حرفه‌ای",cat:"one",price:129000,old:160000,emoji:"💎",desc:"اشتراک یک ماهه ویژه"},
+ {id:3,name:"اشتراک سه ماهه",cat:"three",price:249000,old:300000,emoji:"👑",desc:"سه ماه دسترسی"},
+ {id:4,name:"اشتراک شش ماهه",cat:"six",price:449000,old:550000,emoji:"🔥",desc:"شش ماه دسترسی"},
+ {id:5,name:"پکیج ویژه یلدا",cat:"special",price:199000,old:260000,emoji:"🍉",desc:"پیشنهاد ویژه"},
+ {id:6,name:"اشتراک طلایی",cat:"special",price:329000,old:390000,emoji:"✨",desc:"پلن ویژه"}
+];
+
+let cart=[];
+let favorites=JSON.parse(localStorage.getItem("fav")||"[]");
+let discount=0;
+let category="all";
+let viewed=[];
+
+const money=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
+const toast=t=>{
+ const el=document.getElementById("toast");
+ el.textContent=t;el.classList.remove("hidden");
+ setTimeout(()=>el.classList.add("hidden"),2400);
+ tg?.HapticFeedback?.notificationOccurred("success");
+};
+
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>
+ (category==="all"||p.cat===category)&&
+ (p.name.toLowerCase().includes(q)||p.desc.includes(q))
+ );
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <div class="card">
+ <button class="heart" onclick="toggleFav(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
+ <div class="emoji">${p.emoji}</div>
+ <h4>${p.name}</h4>
+ <p>${p.desc}</p>
+ <div class="old">${money(p.old)}</div>
+ <div class="price">${money(p.price)}</div>
+ <button class="btn" onclick="addCart(${p.id})">افزودن به سبد</button>
+ </div>`).join("")||"<p>محصولی یافت نشد.</p>";
+
+ document.getElementById("favorites").innerHTML=
+ favorites.length?favorites.map(id=>products.find(p=>p.id===id)?.name).filter(Boolean).join("، "):"هنوز محصولی انتخاب نکرده‌اید.";
+ updateCart();
+}
+
+function addCart(id){
+ let p=products.find(x=>x.id===id);
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({...p,qty:1});
+ viewed.push(id);
+ toast("محصول به سبد خرید اضافه شد");
+ render();
+}
+
+function toggleFav(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem("fav",JSON.stringify(favorites));
+ render();
+}
+
+function updateCart(){
+ let count=cart.reduce((s,p)=>s+p.qty,0);
+ let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ document.getElementById("cartCount").textContent="سبد خرید: "+count;
+ document.getElementById("total").textContent=money(Math.round(total*(1-discount)));
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map(p=>`
+ <div class="row" style="margin:9px 0">
+ <span>${p.emoji} ${p.name} × ${p.qty}</span>
+ <span>
+ <button class="chip" onclick="changeQty(${p.id},-1)">−</button>
+ <button class="chip" onclick="changeQty(${p.id},1)">+</button>
+ </span>
+ </div>`).join(""):"سبد خرید خالی است.";
+}
+
+function changeQty(id,n){
+ let p=cart.find(x=>x.id===id);
+ if(!p)return;
+ p.qty+=n;
+ if(p.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+
+function applyPromo(){
+ let code=document.getElementById("promo").value.trim().toUpperCase();
+ if(code==="YALDA10"){
+ discount=.10;toast("۱۰ درصد تخفیف اعمال شد!");
+ }else{
+ discount=0;toast("کد تخفیف معتبر نیست");
+ }
+ updateCart();
+}
+
+function checkout(){
+ if(!cart.length)return toast("سبد خرید شما خالی است");
+ if(BOT_USERNAME==="YOUR_BOT_USERNAME"){
+ return toast("ابتدا نام کاربری ربات را در کد تنظیم کنید");
+ }
+ const order=cart.map(p=>p.id+"x"+p.qty).join("_");
+ const url="https://t.me/"+BOT_USERNAME+"?start=buy_"+order;
+ window.open(url,"_blank");
+}
+
+function openBot(){
+ if(BOT_USERNAME==="YOUR_BOT_USERNAME")return toast("نام کاربری ربات تنظیم نشده است");
+ window.open("https://t.me/"+BOT_USERNAME,"_blank");
+}
+function support(){
+ if(SUPPORT_USERNAME==="YOUR_SUPPORT_USERNAME")return toast("نام کاربری پشتیبانی تنظیم نشده است");
+ window.open("https://t.me/"+SUPPORT_USERNAME,"_blank");
+}
+function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function showCart(){document.querySelector("#cartItems").scrollIntoView({behavior:"smooth",block:"center"})}
+function showFavorites(){document.querySelector("#favorites").scrollIntoView({behavior:"smooth",block:"center"})}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+document.getElementById("categories").addEventListener("click",e=>{
+ let b=e.target.closest("[data-cat]");
+ if(!b)return;
+ category=b.dataset.cat;
+ document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));
+ render();
+});
+
+// برف متحرک یلدایی
+for(let i=0;i<35;i++){
+ const s=document.createElement("div");
+ s.className="snow";
+ s.textContent=Math.random()>.5?"❄":"✦";
+ s.style.left=Math.random()*100+"%";
+ s.style.opacity=.3+Math.random()*.7;
+ s.style.fontSize=8+Math.random()*12+"px";
+ s.style.animationDuration=5+Math.random()*10+"s";
+ s.style.animationDelay=Math.random()*-15+"s";
+ document.body.appendChild(s);
+}
+
+render();
+</script>
+</body>
+</html>
