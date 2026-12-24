@@ -27,7 +27,10 @@
 <div id="list"></div>
 <script>
 let plans = [];
-try { plans = JSON.parse(new URLSearchParams(location.search).get('p') || '[]'); } catch (e) {}
+try {
+  plans = JSON.parse(new URLSearchParams(location.search).get('p') || '[]');
+} catch (e) {}
+
 const list = document.getElementById('list');
 
 function add(parent, tag, className, text) {
@@ -40,14 +43,16 @@ function add(parent, tag, className, text) {
 
 function buy(id) {
   const data = String(id);
-  if (window.Telegram?.WebApp?.initData !== undefined) {
+  if (window.Telegram?.WebApp?.initData) {
     Telegram.WebApp.sendData(data);
   } else if (window.TelegramWebviewProxy) {
     TelegramWebviewProxy.postEvent('web_app_data_send', JSON.stringify({ data }));
   }
 }
 
-if (!plans.length) add(list, 'p', '', 'این صفحه را از دکمه «فروشگاه» داخل ربات باز کن.');
+if (!plans.length) {
+  add(list, 'p', '', 'این صفحه را از دکمه «فروشگاه» داخل ربات باز کن.');
+}
 
 for (const [id, name, gb, price] of plans) {
   const card = add(list, 'div', 'card', '');
