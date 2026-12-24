@@ -7,42 +7,54 @@
 <script async src="https://telegram.org/js/telegram-web-app.js"
   onload="Telegram.WebApp.ready(); Telegram.WebApp.expand()"></script>
 <style>
-  body { margin:0; padding:20px; background:#0f172a; color:#fff;
-         font-family:Tahoma,sans-serif; text-align:center }
-  button { display:block; width:100%; margin:12px 0; padding:18px;
-           border:1px solid #334155; border-radius:14px; background:#1e293b;
-           color:#fff; font-family:inherit; font-size:16px }
-  button b { display:block; margin-top:8px; color:#38bdf8 }
+  * { box-sizing:border-box }
+  body { margin:0; padding:24px 16px; min-height:100vh; color:#fff3e7; text-align:center;
+         font-family:Tahoma,sans-serif; background:radial-gradient(ellipse at top,#461225,#10070c 65%) }
+  h1 { margin:8px 0; color:#e8bd71; font-size:24px }
+  p { color:#cbb0ba; font-size:14px }
+  .logo { font-size:48px }
+  .card { margin:14px 0; padding:18px; border:1px solid #593044; border-radius:18px; background:#241019 }
+  .name { font-size:17px; font-weight:bold }
+  .price { color:#e8bd71; font-size:19px; font-weight:bold }
+  button { width:100%; padding:14px; border:0; border-radius:12px; background:#b9284b;
+           color:#fff; font:bold 15px Tahoma,sans-serif }
 </style>
 </head>
 <body>
-<h2>🛡️ PasargadVPN</h2>
-<p>یک بسته انتخاب کن</p>
+<div class="logo">🛡️</div>
+<h1>PASARGAD VPN</h1>
+<p>بسته موردنظرت را انتخاب کن</p>
 <div id="list"></div>
 <script>
-// بسته‌ها رو ربات از طریق لینک می‌فرسته
-const plans = JSON.parse(new URLSearchParams(location.search).get('p') || '[]');
+let plans = [];
+try { plans = JSON.parse(new URLSearchParams(location.search).get('p') || '[]'); } catch (e) {}
 const list = document.getElementById('list');
-if (!plans.length) list.textContent = 'این صفحه رو از دکمه «فروشگاه» داخل ربات باز کن.';
+
+function add(parent, tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
 
 function buy(id) {
   const data = String(id);
-  if (window.Telegram?.WebApp) {
+  if (window.Telegram?.WebApp?.initData !== undefined) {
     Telegram.WebApp.sendData(data);
   } else if (window.TelegramWebviewProxy) {
-    // وقتی اسکریپت تلگرام به خاطر فیلتر بالا نیاد
     TelegramWebviewProxy.postEvent('web_app_data_send', JSON.stringify({ data }));
   }
 }
 
+if (!plans.length) add(list, 'p', '', 'این صفحه را از دکمه «فروشگاه» داخل ربات باز کن.');
+
 for (const [id, name, gb, price] of plans) {
-  const btn = document.createElement('button');
-  const info = document.createElement('b');
-  btn.textContent = name;
-  info.textContent = (gb ? gb.toLocaleString('fa-IR') + ' گیگ | ' : '') + price.toLocaleString('fa-IR') + ' تومان';
-  btn.append(info);
-  btn.onclick = () => buy(id);
-  list.append(btn);
+  const card = add(list, 'div', 'card', '');
+  add(card, 'div', 'name', name);
+  add(card, 'p', '', gb.toLocaleString('fa-IR') + ' گیگابایت');
+  add(card, 'p', 'price', price.toLocaleString('fa-IR') + ' تومان');
+  add(card, 'button', '', 'خرید').onclick = () => buy(id);
 }
 </script>
 </body>
