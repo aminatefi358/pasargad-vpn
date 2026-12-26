@@ -2,330 +2,1456 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10070c">
 <title>PASARGAD VPN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#0c060a;
+  --bg2:#160a11;
+  --panel:#1c0d15;
+  --panel2:#2a111e;
+  --red:#a7193e;
+  --red2:#d43b5b;
+  --gold:#e8bd71;
+  --gold2:#ffd89a;
+  --text:#fff3e7;
+  --muted:#b99ca7;
+  --green:#36d399;
+  --blue:#4aa8ff;
+  --border:rgba(232,189,113,.18);
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(167,25,62,.35),transparent 35%),
+    radial-gradient(circle at 85% 10%,rgba(232,189,113,.12),transparent 30%),
+    linear-gradient(160deg,#160a11,#0c060a 60%);
+  color:var(--text);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  overflow-x:hidden;
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
 [hidden]{display:none!important}
-body{background:#070918 radial-gradient(ellipse at top,#1b2354,#070918 70%);color:#fff;font-family:Vazirmatn,sans-serif;min-height:100vh;overflow-x:hidden}
-button,input{font:inherit;color:inherit}
-button{border:0;background:none;cursor:pointer}
-canvas{position:fixed;top:0;left:0;pointer-events:none;z-index:40}
-.wrap{direction:ltr;max-width:900px;margin:auto;display:flex;gap:8px;padding:8px}
-aside,main,.sheet{direction:rtl}
-aside{position:fixed;z-index:30;top:0;bottom:0;left:0;width:250px;overflow-y:auto;background:#0a0d22;border-right:1px solid #33406e;padding:8px;transform:translateX(-105%);transition:.3s}
-aside.open{transform:none}
-#shade{position:fixed;inset:0;background:#000a;z-index:29}
-main{flex:1;min-width:0}
-@media(min-width:700px){aside{position:static;transform:none;width:240px;flex:none}#menuBtn{display:none}}
-.art{width:100%;border-radius:14px}
-.b{position:relative;display:block;width:100%;border-radius:12px;transition:.15s}
-.b:active{transform:scale(.95);filter:brightness(1.3)}
-.off{filter:grayscale(1) brightness(.5)}
-.b.off::after{content:"🔒";position:absolute;top:3px;right:5px;font-size:12px}
-#side{display:grid;gap:5px;margin:8px 0}
-header{direction:ltr;display:flex;align-items:center;gap:8px;padding:4px 2px 10px}
-header button{font-size:20px}
-#avatar{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #c9a06a;background:#111 center/cover;display:grid;place-items:center}
-.who{margin-right:auto;min-width:0;font-size:14px}
-.who small{display:block;opacity:.7;font-size:11px}
-.ver{display:inline-block;background:#8b5cf6;border-radius:50%;font-size:9px;width:14px;text-align:center}
-header .pill{border:1px solid #b98a55;border-radius:20px;padding:3px 10px;font-size:13px}
-.ice{position:relative}
-.ice::before{content:"";position:absolute;z-index:1;left:10px;right:10px;top:-3px;height:14px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='14'%3E%3Cpath fill='%23eef6ff' d='M0 0H90V4Q84 7 78 4L76 11L73 4Q64 6 55 3L52 14L49 4Q40 7 31 4L29 9L26 4Q17 6 12 4L10 12L7 4Q3 6 0 4Z'/%3E%3C/svg%3E") repeat-x}
-.card{background:linear-gradient(160deg,#151a38,#080a18);border:1px solid #b98a55;border-radius:16px;box-shadow:0 0 12px #e7a95c44;padding:8px}
-.red{background:linear-gradient(#ff2d4f,#8d0620);border:1px solid #ff7a8c;border-radius:20px;padding:6px 12px;box-shadow:0 0 10px #ff1f4b88;font-weight:700;font-size:12px}
-.banner{position:relative}
-#play{position:absolute;left:44.3%;top:79.9%;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:#d9163a;font-size:11px}
-.status{direction:ltr;display:grid;grid-template-columns:2.1fr 1fr;gap:6px;margin-top:10px;font-size:11px}
-.status>div{direction:rtl;min-width:0}
-.info{display:flex;align-items:center;gap:6px}
-.info>div:first-child{flex:1}
-#badge{width:34%;flex:none}
-h3{font-size:14px}
-.status b{color:#4dff7c}
-.bar{height:6px;border-radius:6px;background:#3a3f55;margin:6px 0}
-.speed .red{width:100%;margin-top:4px;padding:4px;font-size:10px}
-#tiles{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
-.promo{direction:ltr;display:grid;grid-template-columns:1.35fr 1fr;gap:6px;font-size:11px}
-.promo .card{direction:rtl;display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:right}
-.promo .art{width:40%;flex:none}
-.promo h4{color:#ffd54a;font-size:11px}
-.promo .red{display:inline-block;margin-top:3px;font-size:9px;padding:2px 7px}
-#nav{direction:ltr;display:flex;position:sticky;bottom:4px;z-index:20;margin-top:10px;background:#080a18;border-radius:16px;overflow:hidden}
-#modal{position:fixed;inset:0;background:#000b;z-index:35;display:flex;align-items:flex-end;justify-content:center}
-.sheet{width:100%;max-width:500px;max-height:85vh;overflow-y:auto;background:#10142e;border:1px solid #b98a55;border-radius:22px 22px 0 0;padding:18px}
-.sheet h3{color:#ffd27a;margin-bottom:10px}
-.sheet h4{margin:16px 0 6px}
-.x{float:left;font-size:18px}
-.plan,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #2a3160;font-size:13px}
-.plan small{display:block;opacity:.7}
-.wide{width:100%;margin-top:12px;padding:10px}
-.edit{border:1px solid #2a3160;border-radius:12px;padding:8px;margin-bottom:8px;font-size:12px}
-.edit div{display:flex;gap:6px;margin:6px 0}
-.edit label{flex:1;min-width:0}
-.edit input{width:100%;background:#080a18;border:1px solid #39427a;border-radius:8px;padding:5px;direction:ltr}
-.sw{width:20px;height:20px;accent-color:#e11d48}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#341329;border:1px solid #ffd27a;border-radius:12px;padding:9px 16px;font-size:12px;z-index:50}
+
+/* ===== SNOW ===== */
+#snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9998;
+  overflow:hidden;
+}
+.snowflake{
+  position:absolute;
+  top:-20px;
+  color:#fff;
+  user-select:none;
+  animation:fall linear infinite;
+  text-shadow:0 0 8px rgba(255,255,255,.5);
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) translateX(0) rotate(0)}
+  100%{transform:translateY(115vh) translateX(60px) rotate(360deg)}
+}
+
+/* ===== LAYOUT ===== */
+.app-shell{
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr) 265px;
+  gap:18px;
+  max-width:1500px;
+  margin:auto;
+  padding:18px;
+  align-items:start;
+}
+.sidebar,.right-rail{
+  position:sticky;
+  top:18px;
+}
+.sidebar{
+  background:linear-gradient(180deg,rgba(42,17,30,.95),rgba(20,9,15,.95));
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:18px 12px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 8px 18px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:14px;
+}
+.brand-logo{
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  border-radius:16px;
+  font-size:26px;
+  background:linear-gradient(145deg,#c52c50,#580b25);
+  border:1px solid var(--gold);
+  box-shadow:0 0 25px rgba(213,43,80,.35);
+}
+.brand h2{margin:0;font-size:16px;color:var(--gold)}
+.brand p{margin:2px 0 0;font-size:9px;color:var(--muted);direction:ltr;text-align:right}
+.nav-list{display:flex;flex-direction:column;gap:6px}
+.nav-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 12px;
+  border:1px solid transparent;
+  border-radius:13px;
+  background:transparent;
+  color:#e7ced6;
+  text-align:right;
+  font-size:13px;
+  transition:.2s;
+}
+.nav-btn:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-btn.active{
+  background:linear-gradient(90deg,rgba(167,25,62,.85),rgba(90,11,37,.85));
+  border-color:rgba(232,189,113,.35);
+  color:#fff;
+  box-shadow:0 8px 22px rgba(167,25,62,.25);
+}
+.nav-btn .ico{font-size:19px;width:24px;text-align:center}
+.nav-btn .badge{
+  margin-right:auto;
+  min-width:20px;height:20px;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:var(--red2);
+  color:#fff;
+  font-size:10px;
+}
+.main{min-width:0;padding-bottom:90px}
+.right-rail{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.glass{
+  background:linear-gradient(145deg,rgba(42,17,30,.92),rgba(22,10,17,.92));
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 14px;
+  margin-bottom:16px;
+}
+.user-box{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+  width:44px;height:44px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#3b1526,#160a11);
+  border:1px solid var(--border);
+  font-size:23px;
+  flex-shrink:0;
+}
+.user-name{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-id{font-size:10px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.balance{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 11px;
+  border-radius:13px;
+  background:rgba(232,189,113,.1);
+  border:1px solid rgba(232,189,113,.25);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.icon-btn{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  font-size:17px;
+  position:relative;
+}
+.icon-btn .dot{
+  position:absolute;top:-3px;right:-3px;
+  min-width:17px;height:17px;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:var(--red2);
+  color:#fff;
+  font-size:9px;
+  border:2px solid #160a11;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  overflow:hidden;
+  min-height:190px;
+  padding:24px;
+  border-radius:24px;
+  border:1px solid rgba(232,189,113,.3);
+  background:
+    radial-gradient(circle at 15% 20%,rgba(232,189,113,.22),transparent 28%),
+    radial-gradient(circle at 85% 80%,rgba(167,25,62,.55),transparent 35%),
+    linear-gradient(120deg,#3c1023,#160a11 55%,#4a1329);
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.hero::before{
+  content:"🎄 ✦ 🎁 ✦ ⛄";
+  position:absolute;
+  bottom:-10px;left:12px;
+  font-size:42px;
+  opacity:.22;
+  letter-spacing:10px;
+  transform:rotate(-8deg);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  left:-60px;top:-90px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(232,189,113,.22),transparent 65%);
+}
+.hero-content{position:relative;z-index:2;max-width:65%}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;
+  border-radius:20px;
+  background:rgba(0,0,0,.25);
+  border:1px solid rgba(232,189,113,.3);
+  color:var(--gold);
+  font-size:10px;
+  margin-bottom:10px;
+}
+.hero h1{margin:0 0 6px;font-size:26px;line-height:1.5;color:#fff}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:0;color:#e2c4cd;font-size:12px;line-height:1.9}
+.music{
+  position:absolute;
+  left:18px;right:18px;bottom:16px;
+  z-index:3;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;
+  border-radius:15px;
+  background:rgba(10,4,8,.55);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);
+}
+.music-art{
+  width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#a7193e,#3b0b1d);
+  font-size:19px;
+}
+.music-info{flex:1;min-width:0}
+.music-info b{display:block;font-size:11px}
+.music-info span{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.music button{
+  width:32px;height:32px;border-radius:50%;
+  border:0;background:var(--gold);color:#2a111e;
+  font-size:13px;
+}
+.equalizer{display:flex;align-items:end;gap:2px;height:18px}
+.equalizer i{width:3px;background:var(--gold);border-radius:3px;animation:eq .9s ease-in-out infinite}
+.equalizer i:nth-child(1){height:8px}
+.equalizer i:nth-child(2){height:16px;animation-delay:.15s}
+.equalizer i:nth-child(3){height:11px;animation-delay:.3s}
+.equalizer i:nth-child(4){height:18px;animation-delay:.45s}
+@keyframes eq{50%{transform:scaleY(.45)}}
+
+/* ===== STATUS ===== */
+.status-card{
+  padding:18px;
+  margin-bottom:16px;
+  overflow:hidden;
+  position:relative;
+}
+.status-card::before{
+  content:"";
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 10% 0%,rgba(54,211,153,.12),transparent 35%);
+  pointer-events:none;
+}
+.status-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:16px;position:relative;
+}
+.status-title{display:flex;align-items:center;gap:10px}
+.server-logo{
+  width:52px;height:52px;border-radius:17px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#4a1329,#1b0c15);
+  border:1px solid var(--border);
+  font-size:27px;
+}
+.status-title h3{margin:0;font-size:15px}
+.status-title p{margin:3px 0 0;font-size:10px;color:var(--muted)}
+.live{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 9px;border-radius:10px;
+  background:rgba(54,211,153,.12);
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  position:relative;
+}
+.stat-box{
+  padding:12px;
+  border-radius:14px;
+  background:rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.06);
+  text-align:center;
+}
+.stat-box span{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
+.stat-box b{font-size:17px;color:var(--gold)}
+.progress-wrap{margin-top:14px;position:relative}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:6px}
+.progress{
+  height:8px;border-radius:10px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.progress i{
+  display:block;height:100%;width:68%;
+  border-radius:10px;
+  background:linear-gradient(90deg,#a7193e,#e8bd71);
+  box-shadow:0 0 15px rgba(232,189,113,.4);
+}
+.speed-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+.speed{
+  display:flex;align-items:center;gap:9px;
+  padding:10px;border-radius:13px;
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.06);
+}
+.speed .arrow{font-size:20px}
+.speed.down .arrow{color:var(--green)}
+.speed.up .arrow{color:var(--blue)}
+.speed b{display:block;font-size:13px}
+.speed span{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+
+/* ===== SECTIONS ===== */
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:20px 2px 12px;
+}
+.section-title h2{margin:0;font-size:16px}
+.section-title a,.section-title button{
+  border:0;background:none;color:var(--gold);
+  font-size:11px;font-family:inherit;
+}
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.feature-card{
+  position:relative;
+  overflow:hidden;
+  padding:16px;
+  border-radius:19px;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,rgba(42,17,30,.95),rgba(24,11,18,.95));
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+  min-height:112px;
+  text-align:right;
+  color:var(--text);
+  transition:.2s;
+}
+.feature-card:hover{transform:translateY(-2px);border-color:rgba(232,189,113,.4)}
+.feature-card:active{transform:scale(.98)}
+.feature-card .ficon{
+  width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;
+  font-size:23px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.07);
+  margin-bottom:10px;
+}
+.feature-card h3{margin:0 0 4px;font-size:13px}
+.feature-card p{margin:0;font-size:10px;color:var(--muted);line-height:1.7}
+.feature-card.gold{
+  background:linear-gradient(135deg,#5a3b16,#2a160d 55%,#3d2114);
+  border-color:rgba(232,189,113,.5);
+}
+.feature-card.red{
+  background:linear-gradient(135deg,#6b1532,#2a0c1b 60%,#3c1023);
+  border-color:rgba(212,59,91,.4);
+}
+.feature-card.green{
+  background:linear-gradient(135deg,#123c32,#0d211d 60%,#16352d);
+  border-color:rgba(54,211,153,.3);
+}
+.feature-card .ribbon{
+  position:absolute;top:10px;left:10px;
+  padding:3px 7px;border-radius:8px;
+  background:var(--gold);color:#2a111e;
+  font-size:9px;font-weight:900;
+}
+
+/* ===== PLANS ===== */
+.plans-wrap{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.plan-card{
+  padding:16px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#2a111e,#180b13);
+  border:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+}
+.plan-card.popular{border-color:rgba(232,189,113,.55);box-shadow:0 0 22px rgba(232,189,113,.1)}
+.plan-card .plan-name{font-size:14px;font-weight:800;margin-bottom:8px}
+.plan-card .plan-meta{font-size:11px;color:var(--muted);line-height:2}
+.plan-card .plan-price{font-size:18px;font-weight:900;color:var(--gold);margin:10px 0}
+.plan-card .buy{
+  width:100%;padding:11px;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#d43b5b,#921334);
+  color:#fff;font-weight:800;font-size:12px;
+}
+.plan-card .buy:disabled{
+  background:#3a2730;color:#8f7882;cursor:not-allowed;
+}
+
+/* ===== PROMO ===== */
+.promo-banner{
+  margin-top:16px;
+  padding:20px;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(232,189,113,.2),transparent 30%),
+    linear-gradient(120deg,#6b1532,#260b19);
+  border:1px solid rgba(232,189,113,.35);
+  position:relative;
+  overflow:hidden;
+}
+.promo-banner::after{
+  content:"🎁";
+  position:absolute;left:18px;bottom:-10px;
+  font-size:80px;opacity:.18;transform:rotate(-12deg);
+}
+.promo-banner h3{margin:0 0 6px;font-size:18px;color:var(--gold)}
+.promo-banner p{margin:0;font-size:11px;color:#e2c4cd;line-height:1.9;max-width:75%}
+.promo-banner button{
+  margin-top:14px;padding:10px 16px;border:0;border-radius:12px;
+  background:var(--gold);color:#2a111e;font-weight:900;font-size:12px;
+}
+
+/* ===== RIGHT RAIL ===== */
+.rail-card{padding:16px}
+.rail-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rail-title h3{margin:0;font-size:13px}
+.rail-title span{font-size:10px;color:var(--gold)}
+.wallet-big{
+  text-align:center;
+  padding:10px 0 16px;
+}
+.wallet-big .amount{font-size:27px;font-weight:900;color:var(--gold)}
+.wallet-big .label{font-size:10px;color:var(--muted);margin-top:2px}
+.rail-btn{
+  width:100%;padding:11px;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#d43b5b,#921334);
+  color:#fff;font-weight:800;font-size:12px;
+}
+.task{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.task:last-child{border-bottom:0}
+.task .task-icon{
+  width:36px;height:36px;border-radius:11px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.05);font-size:18px;
+}
+.task b{display:block;font-size:11px}
+.task span{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.task .reward{margin-right:auto;color:var(--gold);font-size:10px;font-weight:800}
+.leader{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 0;
+}
+.leader .rank{
+  width:26px;height:26px;border-radius:9px;
+  display:grid;place-items:center;
+  background:rgba(232,189,113,.12);color:var(--gold);
+  font-size:11px;font-weight:900;
+}
+.leader .name{font-size:11px;flex:1}
+.leader .score{font-size:10px;color:var(--muted)}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:0;right:0;
+  z-index:100;
+  display:none;
+  justify-content:space-around;
+  padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(18,8,14,.94);
+  border-top:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+.bottom-nav button{
+  border:0;background:none;color:#b99ca7;
+  font:10px Vazirmatn,sans-serif;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:52px;
+}
+.bottom-nav button span{font-size:20px}
+.bottom-nav button.active{color:var(--gold)}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,.72);
+  display:none;
+  align-items:center;justify-content:center;
+  padding:18px;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.show{display:flex}
+.modal{
+  width:100%;max-width:460px;
+  max-height:88vh;
+  overflow:auto;
+  background:linear-gradient(160deg,#2a111e,#150a11);
+  border:1px solid rgba(232,189,113,.35);
+  border-radius:24px;
+  padding:20px;
+  box-shadow:0 30px 90px rgba(0,0,0,.6);
+  animation:pop .22s ease;
+}
+@keyframes pop{from{transform:translateY(20px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:16px;
+}
+.modal-head h2{margin:0;font-size:17px;color:var(--gold)}
+.modal-close{
+  width:34px;height:34px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05);
+  color:#fff;font-size:16px;
+}
+.modal p{font-size:12px;color:#d8bdc6;line-height:2}
+.modal .info-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:12px;
+}
+.modal .info-row:last-child{border-bottom:0}
+.modal .info-row span{color:var(--muted)}
+.modal .info-row b{color:#fff}
+.modal .primary{
+  width:100%;margin-top:14px;padding:13px;
+  border:0;border-radius:13px;
+  background:linear-gradient(135deg,#d43b5b,#921334);
+  color:#fff;font-weight:900;font-size:13px;
+}
+.modal .secondary{
+  width:100%;margin-top:9px;padding:12px;
+  border:1px solid var(--border);border-radius:13px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);font-weight:700;font-size:12px;
+}
+
+/* ===== ADMIN ===== */
+.admin-grid{display:flex;flex-direction:column;gap:8px}
+.admin-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+  padding:12px;
+  border-radius:14px;
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.07);
+}
+.admin-row b{display:block;font-size:12px}
+.admin-row span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.switch{position:relative;width:44px;height:25px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{
+  position:absolute;inset:0;border-radius:20px;
+  background:#3a2730;transition:.2s;
+}
+.switch .slider::before{
+  content:"";position:absolute;
+  width:19px;height:19px;border-radius:50%;
+  background:#fff;top:3px;right:3px;transition:.2s;
+}
+.switch input:checked + .slider{background:var(--red2)}
+.switch input:checked + .slider::before{transform:translateX(-19px)}
+.admin-note{
+  margin-top:12px;padding:10px;border-radius:12px;
+  background:rgba(232,189,113,.08);
+  border:1px solid rgba(232,189,113,.2);
+  color:#d8c19a;font-size:10px;line-height:1.9;
+}
+
+/* ===== WHEEL ===== */
+.wheel-box{text-align:center;padding:10px 0}
+.wheel{
+  width:220px;height:220px;margin:10px auto 20px;
+  border-radius:50%;
+  border:8px solid #e8bd71;
+  background:conic-gradient(
+    #a7193e 0deg 45deg,
+    #2a111e 45deg 90deg,
+    #e8bd71 90deg 135deg,
+    #2a111e 135deg 180deg,
+    #a7193e 180deg 225deg,
+    #2a111e 225deg 270deg,
+    #e8bd71 270deg 315deg,
+    #2a111e 315deg 360deg
+  );
+  position:relative;
+  transition:transform 4s cubic-bezier(.15,.75,.2,1);
+  box-shadow:0 0 35px rgba(232,189,113,.25);
+}
+.wheel::after{
+  content:"🎁";
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  font-size:52px;
+}
+.wheel-pointer{
+  width:0;height:0;
+  border-left:12px solid transparent;
+  border-right:12px solid transparent;
+  border-top:24px solid var(--gold);
+  margin:-35px auto 0;
+  position:relative;z-index:2;
+}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;
+  bottom:90px;left:50%;
+  transform:translate(-50%,20px);
+  z-index:20000;
+  padding:11px 18px;
+  border-radius:13px;
+  background:#3c1729;
+  border:1px solid var(--gold);
+  color:#fff;
+  font-size:12px;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  max-width:90vw;
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1180px){
+  .app-shell{grid-template-columns:230px minmax(0,1fr)}
+  .right-rail{display:none}
+}
+@media(max-width:780px){
+  .app-shell{display:block;padding:10px}
+  .sidebar{display:none}
+  .main{padding-bottom:95px}
+  .bottom-nav{display:flex}
+  .topbar{padding:10px;margin-bottom:12px}
+  .balance{font-size:10px;padding:7px 8px}
+  .icon-btn{width:34px;height:34px}
+  .hero{min-height:205px;padding:20px}
+  .hero-content{max-width:100%}
+  .hero h1{font-size:22px}
+  .music{left:12px;right:12px;bottom:12px}
+  .stats-grid{grid-template-columns:repeat(3,1fr);gap:6px}
+  .stat-box{padding:9px 5px}
+  .stat-box b{font-size:14px}
+  .cards-grid,.plans-wrap{grid-template-columns:1fr 1fr;gap:9px}
+  .feature-card{padding:13px;min-height:108px}
+  .feature-card h3{font-size:12px}
+  .modal-overlay{padding:10px;align-items:flex-end}
+  .modal{border-radius:24px 24px 18px 18px;max-height:90vh}
+}
+@media(max-width:420px){
+  .cards-grid,.plans-wrap{grid-template-columns:1fr}
+  .hero h1{font-size:20px}
+  .user-name{max-width:95px}
+}
 </style>
 </head>
 <body>
-<canvas id="cv"></canvas>
-<div id="shade" hidden></div>
 
-<div class="wrap">
- <aside>
-  <div class="art" id="logo"></div>
-  <div id="side"></div>
-  <div class="art" id="mascot"></div>
- </aside>
+<div id="snow"></div>
 
- <main>
-  <header>
-   <div id="avatar">👤</div>
-   <div class="who"><b id="name" dir="auto">کاربر</b> <span class="ver">✓</span><small id="uid"></small></div>
-   <button class="pill" data-f="wallet">💎 ۰ ＋</button>
-   <button data-f="wallet">👛</button>
-   <button onclick="toast('اعلان جدیدی نداری')">🔔</button>
-   <button id="menuBtn">⋮</button>
-  </header>
+<div class="app-shell">
 
-  <div class="banner">
-   <div class="art ice" id="banner"></div>
-   <button id="play">▶</button>
-  </div>
-
-  <section class="status">
-   <div class="card ice info">
-    <div>
-     <h3>🛡️ وضعیت سرویس</h3>
-     <p>حجم باقی‌مانده: <b>—</b></p>
-     <p>زمان باقی‌مانده: <b>—</b></p>
-     <div class="bar"></div>
-     <small>🗓 تاریخ انقضا: —</small>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🐉</div>
+      <div>
+        <h2>PASARGAD VPN</h2>
+        <p>Connect Beyond Limits</p>
+      </div>
     </div>
-    <div class="art" id="badge"></div>
-   </div>
-   <div class="card ice speed">
-    <p>⬇️ دانلود <b>—</b></p>
-    <p>⬆️ آپلود <b>—</b></p>
-    <p>📱 دستگاه مجاز <b>—</b></p>
-    <button class="red" data-f="services">مشاهده جزئیات ›</button>
-   </div>
-  </section>
 
-  <div id="tiles"></div>
+    <nav class="nav-list">
+      <button class="nav-btn active" data-action="home"><span class="ico">🏠</span> خانه</button>
+      <button class="nav-btn" data-action="buy"><span class="ico">🛒</span> خرید VPN</button>
+      <button class="nav-btn" data-action="services"><span class="ico">👑</span> سرویس‌های من</button>
+      <button class="nav-btn" data-action="lucky"><span class="ico">🎡</span> گردونه شانس <span class="badge">1</span></button>
+      <button class="nav-btn" data-action="missions"><span class="ico">🎯</span> مأموریت‌ها</button>
+      <button class="nav-btn" data-action="club"><span class="ico">⭐</span> باشگاه مشتریان</button>
+      <button class="nav-btn" data-action="referral"><span class="ico">👥</span> معرفی دوستان</button>
+      <button class="nav-btn" data-action="account"><span class="ico">👤</span> حساب کاربری</button>
+      <button class="nav-btn" data-action="dealer"><span class="ico">🤝</span> پلن نمایندگی</button>
+      <button class="nav-btn" data-action="support"><span class="ico">🎧</span> پشتیبانی</button>
+      <button class="nav-btn" id="adminNav" data-action="admin" hidden><span class="ico">⚙️</span> پنل مدیریت</button>
+    </nav>
+  </aside>
 
-  <section class="promo">
-   <button class="card ice" data-f="buy">
-    <div><h4>تخفیف ویژه کریسمس</h4>بسته‌ها را ببین<br><span class="red">همین حالا خرید کن ⏰</span></div>
-    <div class="art" id="car"></div>
-   </button>
-   <div class="card ice">
-    <p>به دنیای<br>PASARGAD VPN<br>❤️ خوش آمدید</p>
-    <div class="art" id="hacker"></div>
-   </div>
-  </section>
+  <!-- MAIN -->
+  <main class="main">
 
-  <nav id="nav"></nav>
- </main>
+    <div class="topbar glass">
+      <div class="user-box">
+        <div class="avatar">🥷</div>
+        <div style="min-width:0">
+          <div class="user-name" id="userName">DarkKing</div>
+          <div class="user-id" id="userId">ID: 5847321</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="balance">💎 <span id="balanceTop">12,500</span></div>
+        <button class="icon-btn" data-action="wallet" title="کیف پول">👛</button>
+        <button class="icon-btn" data-action="notifications" title="اعلان‌ها">🔔<span class="dot">3</span></button>
+        <button class="icon-btn" id="adminMenuBtn" data-action="admin" title="مدیریت" hidden>⋯</button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">🎄 Christmas Special</div>
+        <h1>شب یلای <span>پارسگاد</span></h1>
+        <p>با پارسگاد، اتصال پایدارتر از همیشه؛ سریع، امن و بدون محدودیت.</p>
+      </div>
+      <div class="music">
+        <div class="music-art">🎵</div>
+        <div class="music-info">
+          <b>Christmas Vibes</b>
+          <span>Pasargad VPN • Winter Collection</span>
+        </div>
+        <div class="equalizer"><i></i><i></i><i></i><i></i></div>
+        <button id="musicBtn" title="پخش">▶</button>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section class="status-card glass">
+      <div class="status-head">
+        <div class="status-title">
+          <div class="server-logo">🐉</div>
+          <div>
+            <h3>سرور فعال</h3>
+            <p>PASARGAD • Germany 01</p>
+          </div>
+        </div>
+        <div class="live"><i></i> متصل</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><span>حجم باقی‌مانده</span><b>∞</b></div>
+        <div class="stat-box"><span>زمان باقی‌مانده</span><b>30 روز</b></div>
+        <div class="stat-box"><span>تعداد دستگاه</span><b>5 عدد</b></div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label"><span>مصرف پلن</span><span>1404/01/28</span></div>
+        <div class="progress"><i></i></div>
+      </div>
+
+      <div class="speed-row">
+        <div class="speed down">
+          <div class="arrow">⬇</div>
+          <div><b>120 Mbps</b><span>سرعت دانلود</span></div>
+        </div>
+        <div class="speed up">
+          <div class="arrow">⬆</div>
+          <div><b>118 Mbps</b><span>سرعت آپلود</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section id="plansSection" data-feature="shop">
+      <div class="section-title">
+        <h2>🛒 پلن‌های خرید</h2>
+        <button data-action="refreshPlans">به‌روزرسانی</button>
+      </div>
+      <div class="plans-wrap" id="plansGrid"></div>
+    </section>
+
+    <!-- FEATURES -->
+    <div class="section-title"><h2>✨ امکانات پارسگاد</h2></div>
+
+    <div class="cards-grid">
+      <button class="feature-card gold" data-action="vip" data-feature="vip">
+        <span class="ribbon">VIP</span>
+        <div class="ficon">👑</div>
+        <h3>ویژه‌های VIP</h3>
+        <p>سرعت بیشتر، پشتیبانی اختصاصی و امکانات ویژه</p>
+      </button>
+
+      <button class="feature-card" data-action="categories" data-feature="categories">
+        <div class="ficon">🗂️</div>
+        <h3>دسته‌بندی‌ها</h3>
+        <p>مشاهده پلن‌ها بر اساس حجم و مدت اشتراک</p>
+      </button>
+
+      <button class="feature-card red" data-action="promo" data-feature="promo">
+        <div class="ficon">🏷️</div>
+        <h3>تخفیف ویژه</h3>
+        <p>پیشنهادهای ویژه کریسمس و یلدا</p>
+      </button>
+
+      <button class="feature-card gold" data-action="lucky" data-feature="lucky">
+        <div class="ficon">🎡</div>
+        <h3>گردونه شانس VPN</h3>
+        <p>شانس خودت را امتحان کن و جایزه ببر</p>
+      </button>
+
+      <button class="feature-card green" data-action="missions" data-feature="missions">
+        <div class="ficon">🎯</div>
+        <h3>مأموریت‌ها</h3>
+        <p>مأموریت انجام بده و امتیاز بگیر</p>
+      </button>
+
+      <button class="feature-card" data-action="referral" data-feature="referral">
+        <div class="ficon">👥</div>
+        <h3>معرفی دوستان</h3>
+        <p>دعوت از دوستان و دریافت اعتبار</p>
+      </button>
+
+      <button class="feature-card" data-action="club" data-feature="club">
+        <div class="ficon">⭐</div>
+        <h3>باشگاه مشتریان</h3>
+        <p>امتیازها و رتبه‌بندی مشتریان وفادار</p>
+      </button>
+
+      <button class="feature-card red" data-action="support">
+        <div class="ficon">🎧</div>
+        <h3>پشتیبانی</h3>
+        <p>پاسخگویی و رفع مشکل اتصال</p>
+      </button>
+    </div>
+
+    <!-- PROMO -->
+    <section class="promo-banner" data-feature="promo">
+      <h3>🎄 تخفیف ویژه کریسمس</h3>
+      <p>با تخفیف ویژه روی پلن‌های انتخابی، اتصال پایدارت را تجربه کن.</p>
+      <button data-action="buy">همین حالا خرید کن</button>
+    </section>
+
+  </main>
+
+  <!-- RIGHT RAIL -->
+  <aside class="right-rail">
+    <section class="rail-card glass">
+      <div class="rail-title"><h3>کیف پول</h3><span>PASARGAD</span></div>
+      <div class="wallet-big">
+        <div class="amount" id="balanceRail">12,500</div>
+        <div class="label">اعتبار شما</div>
+      </div>
+      <button class="rail-btn" data-action="wallet">شارژ کیف پول</button>
+    </section>
+
+    <section class="rail-card glass" data-feature="missions">
+      <div class="rail-title"><h3>مأموریت‌ها</h3><span>امروز</span></div>
+      <div class="task">
+        <div class="task-icon">📢</div>
+        <div><b>ورود به ربات</b><span>انجام شد</span></div>
+        <div class="reward">+50</div>
+      </div>
+      <div class="task">
+        <div class="task-icon">🛒</div>
+        <div><b>خرید اولین پلن</b><span>0 از 1</span></div>
+        <div class="reward">+500</div>
+      </div>
+      <div class="task">
+        <div class="task-icon">👥</div>
+        <div><b>دعوت 3 دوست</b><span>1 از 3</span></div>
+        <div class="reward">+300</div>
+      </div>
+    </section>
+
+    <section class="rail-card glass">
+      <div class="rail-title"><h3>رتبه‌بندی</h3><span>این هفته</span></div>
+      <div class="leader"><div class="rank">1</div><div class="name">DarkKing</div><div class="score">12,500</div></div>
+      <div class="leader"><div class="rank">2</div><div class="name">AliVPN</div><div class="score">9,800</div></div>
+      <div class="leader"><div class="rank">3</div><div class="name">Sara</div><div class="score">8,450</div></div>
+      <div class="leader"><div class="rank">4</div><div class="name">Reza</div><div class="score">7,200</div></div>
+    </section>
+  </aside>
 </div>
 
-<div id="modal" hidden><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast" hidden></div>
-<audio id="music" src="music.mp3" loop></audio>
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="active" data-action="home"><span>🏠</span>خانه</button>
+  <button data-action="reports"><span>📊</span>گزارش‌ها</button>
+  <button data-action="wallet"><span>👛</span>کیف پول</button>
+  <button data-action="lucky"><span>🎁</span>جایزه</button>
+  <button data-action="leaderboard"><span>🏆</span>رتبه‌بندی</button>
+</nav>
+
+<!-- GENERIC MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <h2 id="modalTitle">عنوان</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>⚙️ پنل مدیریت</h2>
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="admin-grid" id="adminToggles"></div>
+
+    <div class="admin-note">
+      این تنظیمات فقط ظاهر همین دستگاه را تغییر می‌دهد. مدیریت واقعی بسته‌ها از ربات انجام می‌شود:
+      <br><b>/plist</b> — لیست بسته‌ها
+      <br><b>/addplan</b> — ساخت بسته
+      <br><b>/editplan</b> — ویرایش بسته
+      <br><b>/delplan</b> — حذف بسته
+    </div>
+
+    <button class="primary" onclick="saveAdmin()">ذخیره تنظیمات</button>
+    <button class="secondary" onclick="resetAdmin()">بازنشانی پیش‌فرض</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const BOT = "PasargadVPN_Fast_bot", ADMIN_ID = 5161088466;
-const W = 1203, H = 1308;   // اندازه عکس طرح
-const $ = id => document.getElementById(id);
 const tg = window.Telegram?.WebApp;
-tg?.ready(); tg?.expand();
-const inTg = !!tg && tg.platform !== "unknown";
-const user = tg?.initDataUnsafe?.user;
-const isAdmin = user?.id === ADMIN_ID;
-const params = new URLSearchParams(location.search);
-const SUPPORT = params.get("s") || "";
+if (tg) {
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor('#10070c');
+  tg.setBackgroundColor('#10070c');
+}
 
-const F = {buy:"خرید VPN", services:"سرویس‌های من", wheel:"گردونه شانس", missions:"مأموریت‌ها",
-  club:"باشگاه مشتریان", invite:"معرفی دوستان", support:"پشتیبانی", account:"حساب کاربری",
-  agent:"پنل نمایندگی", vip:"بسته‌های VIP", discount:"تخفیف ویژه", league:"مسابقات و لیگ‌ها",
-  reports:"گزارش‌ها", wallet:"کیف پول", prizes:"جوایز", rank:"رتبه‌بندی"};
-const keys = Object.keys(F);
-const flags = params.has("f") ? +params.get("f") : (1 << keys.length) - 1;
-const isOn = k => !(k in F) || ((flags >> keys.indexOf(k)) & 1);
+// ==================== CONFIG ====================
+const ADMIN_TG_ID = 5161088466; // آیدی عددی مدیر را اینجا بگذار
+const BOT_USERNAME = "PasargadVPN_Fast_bot";
+const SUPPORT_USERNAME = "PasargadVPN_Fast_bot";
+const DEMO_BALANCE = 12500;
 
+const user = tg?.initDataUnsafe?.user || {};
+const isAdmin = Number(user.id) === Number(ADMIN_TG_ID);
+
+// ==================== DATA ====================
 let plans = [];
 try {
-  const b64 = (params.get("p") || "").replace(/-/g, "+").replace(/_/g, "/");
-  plans = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
+  plans = JSON.parse(new URLSearchParams(location.search).get("p") || "[]");
+} catch (e) {
+  plans = [];
+}
+
+const defaultToggles = {
+  snow: true,
+  vip: true,
+  lucky: true,
+  missions: true,
+  categories: true,
+  promo: true,
+  referral: true,
+  club: true,
+  shop: true
+};
+
+let toggles = {...defaultToggles};
+try {
+  const saved = JSON.parse(localStorage.getItem("pasargad_admin_toggles") || "{}");
+  toggles = {...defaultToggles, ...saved};
 } catch (e) {}
 
-const fa = n => (+n).toLocaleString("fa-IR");
-const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const num = s => s.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g, "");
+// ==================== HELPERS ====================
+const fa = n => Number(n || 0).toLocaleString("fa-IR");
 
-// ---------- برش از عکس طرح ----------
-function crop(el, x, y, w, h) {
-  Object.assign(el.style, {
-    aspectRatio: `${w}/${h}`,
-    backgroundImage: "url(design.jpg)",
-    backgroundSize: `${W / w * 100}% ${H / h * 100}%`,
-    backgroundPosition: `${x / (W - w) * 100}% ${y / (H - h) * 100}%`
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function openModal(title, content) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalContent").innerHTML = content;
+  document.getElementById("modalOverlay").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modalOverlay").classList.remove("show");
+}
+
+function openAdmin() {
+  if (!isAdmin) {
+    toast("دسترسی مدیریت فقط برای مدیر مجاز است.");
+    return;
+  }
+  renderAdminToggles();
+  document.getElementById("adminOverlay").classList.add("show");
+}
+
+function closeAdmin() {
+  document.getElementById("adminOverlay").classList.remove("show");
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => toast("کپی شد ✅"));
+    return;
+  }
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+  toast("کپی شد ✅");
+}
+
+function sendOrder(planId) {
+  if (!toggles.shop) {
+    toast("فروشگاه توسط مدیر غیرفعال شده است.");
+    return;
+  }
+
+  const data = String(planId);
+
+  if (tg && typeof tg.sendData === "function") {
+    try {
+      tg.sendData(data);
+      setTimeout(() => tg.close(), 350);
+      return;
+    } catch (e) {}
+  }
+
+  if (window.TelegramWebviewProxy) {
+    window.TelegramWebviewProxy.postEvent(
+      "web_app_data_send",
+      JSON.stringify({data})
+    );
+    return;
+  }
+
+  toast("برای خرید، مینی‌اپ را از داخل ربات باز کن.");
+}
+
+// ==================== USER ====================
+function renderUser() {
+  const name = user.first_name || "DarkKing";
+  document.getElementById("userName").textContent = name;
+  document.getElementById("userId").textContent = "ID: " + (user.id || "5847321");
+  document.getElementById("balanceTop").textContent = fa(DEMO_BALANCE);
+  document.getElementById("balanceRail").textContent = fa(DEMO_BALANCE);
+
+  if (isAdmin) {
+    document.getElementById("adminNav").hidden = false;
+    document.getElementById("adminMenuBtn").hidden = false;
+  }
+}
+
+// ==================== PLANS ====================
+function renderPlans() {
+  const grid = document.getElementById("plansGrid");
+
+  if (!Array.isArray(plans) || plans.length === 0) {
+    grid.innerHTML = `
+      <div class="plan-card" style="grid-column:1/-1">
+        <div class="plan-name">پلنی برای نمایش نیست</div>
+        <div class="plan-meta">از دکمه «فروشگاه» داخل ربات وارد شو یا اول یک بسته بساز.</div>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = plans.map((p, index) => {
+    const id = p[0];
+    const name = p[1] || "پلن VPN";
+    const gb = p[2] || 0;
+    const price = p[3] || 0;
+    const days = p[4] || 30;
+    const devices = p[5] || 1;
+    const popular = index === 1 ? "popular" : "";
+
+    return `
+      <div class="plan-card ${popular}">
+        <div class="plan-name">${escapeHtml(name)}</div>
+        <div class="plan-meta">
+          حجم: ${fa(gb)} گیگابایت<br>
+          مدت: ${fa(days)} روز<br>
+          دستگاه: ${fa(devices)} عدد
+        </div>
+        <div class="plan-price">${fa(price)} تومان</div>
+        <button class="buy" onclick="sendOrder(${Number(id)})" ${toggles.shop ? "" : "disabled"}>
+          ${toggles.shop ? "انتخاب و خرید" : "غیرفعال"}
+        </button>
+      </div>`;
+  }).join("");
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+// ==================== SNOW ====================
+function renderSnow() {
+  const box = document.getElementById("snow");
+  box.innerHTML = "";
+  if (!toggles.snow) return;
+
+  const chars = ["❄", "✦", "•", "❅"];
+  for (let i = 0; i < 55; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = chars[Math.floor(Math.random() * chars.length)];
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.fontSize = 7 + Math.random() * 14 + "px";
+    flake.style.opacity = .25 + Math.random() * .7;
+    flake.style.animationDuration = 6 + Math.random() * 11 + "s";
+    flake.style.animationDelay = Math.random() * -18 + "s";
+    box.appendChild(flake);
+  }
+}
+
+// ==================== ADMIN ====================
+const toggleLabels = {
+  snow: ["برف متحرک", "نمایش برف متحرک در پس‌زمینه"],
+  vip: ["کارت VIP", "نمایش کارت ویژه اعضا"],
+  lucky: ["گردونه شانس", "نمایش بخش گردونه شانس"],
+  missions: ["مأموریت‌ها", "نمایش مأموریت‌ها و امتیازها"],
+  categories: ["دسته‌بندی‌ها", "نمایش کارت دسته‌بندی پلن‌ها"],
+  promo: ["تخفیف ویژه", "نمایش بنر تخفیف ویژه"],
+  referral: ["معرفی دوستان", "نمایش بخش دعوت دوستان"],
+  club: ["باشگاه مشتریان", "نمایش باشگاه و رتبه‌بندی"],
+  shop: ["فروشگاه", "فعال یا غیرفعال کردن خرید"]
+};
+
+function renderAdminToggles() {
+  const box = document.getElementById("adminToggles");
+  box.innerHTML = Object.entries(toggleLabels).map(([key, value]) => `
+    <div class="admin-row">
+      <div>
+        <b>${value[0]}</b>
+        <span>${value[1]}</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" data-toggle="${key}" ${toggles[key] ? "checked" : ""}>
+        <span class="slider"></span>
+      </label>
+    </div>`).join("");
+
+  box.querySelectorAll("input[data-toggle]").forEach(input => {
+    input.addEventListener("change", () => {
+      toggles[input.dataset.toggle] = input.checked;
+    });
   });
 }
-function add(box, key, x, y, w, h) {
-  const b = document.createElement("button");
-  b.className = "b";
-  b.dataset.f = key;
-  b.setAttribute("aria-label", F[key] || key);
-  crop(b, x, y, w, h);
-  if (box.id === "nav") b.style.flex = `${w} 1 0`;
-  box.appendChild(b);
+
+function saveAdmin() {
+  try {
+    localStorage.setItem("pasargad_admin_toggles", JSON.stringify(toggles));
+  } catch (e) {}
+  applyToggles();
+  closeAdmin();
+  toast("تنظیمات ذخیره شد ✅");
 }
 
-crop($("logo"), 5, 0, 310, 385);
-crop($("mascot"), 0, 1002, 316, 306);
-crop($("banner"), 327, 99, 869, 411);
-crop($("badge"), 335, 512, 222, 228);
-crop($("car"), 326, 1040, 250, 142);
-crop($("hacker"), 830, 1040, 165, 142);
-
-[["home",418,54],["buy",482,50],["services",536,50],["wheel",590,50],["missions",644,50],["club",698,50],
- ["invite",751,49],["support",803,48],["account",853,48],["agent",903,48],["admin",953,49]]
-  .forEach(([k, y, h]) => { if (k !== "admin" || isAdmin) add($("side"), k, 22, y, 280, h); });
-
-[["vip",320,779],["invite",537,779],["discount",753,779],["wheel",975,779],
- ["league",320,903],["missions",537,903],["invite",753,903],["support",975,903]]
-  .forEach(([k, x, y]) => add($("tiles"), k, x, y, 216, 118));
-
-[["home",342,180],["reports",522,154],["wallet",676,166],["prizes",842,164],["rank",1006,186]]
-  .forEach(([k, x, w]) => add($("nav"), k, x, 1196, w, 104));
-
-document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("off", !isOn(el.dataset.f)));
-
-// ---------- عملکرد دکمه‌ها ----------
-const aside = document.querySelector("aside");
-function closeMenu() { aside.classList.remove("open"); $("shade").hidden = true; }
-$("menuBtn").onclick = () => { aside.classList.add("open"); $("shade").hidden = false; };
-$("shade").onclick = closeMenu;
-
-function sheet(html) {
-  $("sheet").innerHTML = `<button class="x" onclick="closeSheet()">✕</button>` + html;
-  $("modal").hidden = false;
+function resetAdmin() {
+  toggles = {...defaultToggles};
+  try {
+    localStorage.setItem("pasargad_admin_toggles", JSON.stringify(toggles));
+  } catch (e) {}
+  applyToggles();
+  renderAdminToggles();
+  toast("تنظیمات پیش‌فرض بازیابی شد.");
 }
-function closeSheet() { $("modal").hidden = true; }
-$("modal").onclick = e => { if (e.target === $("modal")) closeSheet(); };
 
-let timer;
-function toast(text) {
-  $("toast").textContent = text;
-  $("toast").hidden = false;
-  clearTimeout(timer);
-  timer = setTimeout(() => $("toast").hidden = true, 2500);
-}
-function go(url) {
-  if (!inTg) return window.open(url, "_blank");
-  tg.openTelegramLink(url);
-  setTimeout(() => tg.close(), 300);
-}
-function back() { inTg ? tg.close() : go("https://t.me/" + BOT); }
+function applyToggles() {
+  document.querySelectorAll("[data-feature]").forEach(el => {
+    const feature = el.dataset.feature;
+    el.hidden = toggles[feature] === false;
+  });
 
-function act(k) {
-  closeMenu();
-  tg?.HapticFeedback?.impactOccurred("light");
-  if (!isOn(k)) return toast("این بخش فعلاً غیرفعال است");
-  if (k === "home") return window.scrollTo({top: 0, behavior: "smooth"});
-  if (k === "buy" || k === "vip") return showPlans(k === "vip");
-  if (k === "services") return sheet(`<h3>📦 سرویس‌های من</h3><p>لینک و وضعیت سفارش‌ها در ربات، دکمه «سفارش‌های من» است.</p><button class="red wide" onclick="back()">بازگشت به ربات</button>`);
-  if (k === "invite") return go("https://t.me/share/url?url=" + encodeURIComponent("https://t.me/" + BOT) + "&text=" + encodeURIComponent("PASARGAD VPN"));
-  if (k === "support") return SUPPORT ? go("https://t.me/" + SUPPORT) : toast("آیدی پشتیبانی تنظیم نشده");
-  if (k === "account") return sheet(`<h3>👤 حساب کاربری</h3><p>${esc(user?.first_name || "کاربر")}</p><p>آیدی: ${user?.id || "—"}</p>`);
-  if (k === "admin") return showAdmin();
-  toast(F[k] + " به‌زودی فعال می‌شود");
+  document.querySelectorAll(".buy").forEach(btn => {
+    btn.disabled = !toggles.shop;
+  });
+
+  renderSnow();
+  renderPlans();
 }
-document.addEventListener("click", e => {
-  const el = e.target.closest("[data-f]");
-  if (el) act(el.dataset.f);
+
+// ==================== MODALS ====================
+function showWallet() {
+  openModal("👛 کیف پول", `
+    <div class="wallet-big">
+      <div class="amount">${fa(DEMO_BALANCE)}</div>
+      <div class="label">اعتبار فعلی شما</div>
+    </div>
+    <div class="info-row"><span>وضعیت</span><b>فعال</b></div>
+    <div class="info-row"><span>ارز</span><b>تومان</b></div>
+    <button class="primary" onclick="openSupport()">درخواست شارژ کیف پول</button>
+  `);
+}
+
+function showNotifications() {
+  openModal("🔔 اعلان‌ها", `
+    <div class="info-row"><span>🎄 پیشنهاد کریسمس</span><b>جدید</b></div>
+    <div class="info-row"><span>🛒 پلن‌های خرید</span><b>به‌روز شد</b></div>
+    <div class="info-row"><span>🎁 گردونه شانس</span><b>۱ جایزه</b></div>
+    <p>اعلان‌های مهم و به‌روزرسانی‌های سرویس اینجا نمایش داده می‌شوند.</p>
+  `);
+}
+
+function showServices() {
+  openModal("👑 سرویس‌های من", `
+    <div class="info-row"><span>وضعیت سرور</span><b style="color:#36d399">فعال</b></div>
+    <div class="info-row"><span>حجم باقی‌مانده</span><b>∞</b></div>
+    <div class="info-row"><span>زمان باقی‌مانده</span><b>30 روز</b></div>
+    <div class="info-row"><span>تاریخ انقضا</span><b>1404/01/28</b></div>
+    <div class="info-row"><span>دستگاه مجاز</span><b>5 عدد</b></div>
+    <button class="primary" onclick="closeModal();toast('برای مشاهده لینک اشتراک از /myvpn ربات استفاده کن.')">مشاهده لینک اشتراک</button>
+  `);
+}
+
+function showLucky() {
+  openModal("🎡 گردونه شانس VPN", `
+    <div class="wheel-box">
+      <div class="wheel-pointer"></div>
+      <div class="wheel" id="wheel"></div>
+      <p>شانست را امتحان کن!</p>
+      <button class="primary" id="spinBtn" onclick="spinWheel()">چرخش گردونه</button>
+    </div>
+  `);
+}
+
+function spinWheel() {
+  const wheel = document.getElementById("wheel");
+  const btn = document.getElementById("spinBtn");
+  if (!wheel || !btn) return;
+
+  btn.disabled = true;
+  const prizes = ["۱۰٪ تخفیف", "۱۰۰ امتیاز", "پیام پشتیبانی", "دوباره امتحان کن"];
+  const result = prizes[Math.floor(Math.random() * prizes.length)];
+  const rotation = 1440 + Math.floor(Math.random() * 360);
+
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    btn.disabled = false;
+    toast("نتیجه: " + result);
+  }, 4100);
+}
+
+function showMissions() {
+  openModal("🎯 مأموریت‌ها", `
+    <div class="info-row"><span>ورود به ربات</span><b style="color:#36d399">انجام شد</b></div>
+    <div class="info-row"><span>خرید اولین پلن</span><b>0 از 1</b></div>
+    <div class="info-row"><span>دعوت 3 دوست</span><b>1 از 3</b></div>
+    <div class="info-row"><span>شارژ کیف پول</span><b>0 از 1</b></div>
+    <p>با انجام مأموریت‌ها امتیاز جمع کن و در رتبه‌بندی بالاتر برو.</p>
+  `);
+}
+
+function showClub() {
+  openModal("⭐ باشگاه مشتریان", `
+    <div class="info-row"><span>سطح شما</span><b style="color:#e8bd71">Gold</b></div>
+    <div class="info-row"><span>امتیاز</span><b>${fa(DEMO_BALANCE)}</b></div>
+    <div class="info-row"><span>رتبه شما</span><b>4</b></div>
+    <p>با خرید و معرفی دوستان، امتیاز بیشتری بگیر و به سطح بالاتر برس.</p>
+  `);
+}
+
+function showReferral() {
+  const link = `https://t.me/${BOT_USERNAME}?start=ref_${user.id || 0}`;
+  openModal("👥 معرفی دوستان", `
+    <p>لینک دعوت اختصاصی خودت را کپی کن و برای دوستت بفرست.</p>
+    <div class="info-row"><span>لینک شما</span><b style="direction:ltr;font-size:10px">${link}</b></div>
+    <button class="primary" onclick="copyText('${link}')">کپی لینک دعوت</button>
+  `);
+}
+
+function showAccount() {
+  openModal("👤 حساب کاربری", `
+    <div class="info-row"><span>نام</span><b>${escapeHtml(user.first_name || "DarkKing")}</b></div>
+    <div class="info-row"><span>آیدی عددی</span><b>${user.id || "5847321"}</b></div>
+    <div class="info-row"><span>نام کاربری</span><b>${escapeHtml(user.username || "ندارد")}</b></div>
+    <div class="info-row"><span>وضعیت</span><b style="color:#36d399">فعال</b></div>
+    <button class="secondary" onclick="copyText('${user.id || 0}')">کپی آیدی</button>
+  `);
+}
+
+function showDealer() {
+  openModal("🤝 پلن نمایندگی", `
+    <p>برای دریافت پلن نمایندگی و شرایط همکاری با پشتیبانی در ارتباط باشید.</p>
+    <div class="info-row"><span>وضعیت درخواست</span><b>غیرفعال</b></div>
+    <button class="primary" onclick="openSupport()">ارتباط با پشتیبانی</button>
+  `);
+}
+
+function openSupport() {
+  const url = `https://t.me/${SUPPORT_USERNAME}`;
+  if (tg && tg.openTelegramLink) {
+    tg.openTelegramLink(url);
+  } else {
+    window.open(url, "_blank");
+  }
+}
+
+function showCategories() {
+  openModal("🗂️ دسته‌بندی‌ها", `
+    <div class="info-row"><span>🟢 پلن‌های اقتصادی</span><b>از ${plans.length ? fa(plans[0][3]) : "0"} تومان</b></div>
+    <div class="info-row"><span>🟡 پلن‌های میان‌مدت</span><b>30 تا 90 روز</b></div>
+    <div class="info-row"><span>🔴 پلن‌های حرفه‌ای</span><b>بالای 90 روز</b></div>
+    <button class="primary" onclick="closeModal();document.getElementById('plansSection').scrollIntoView({behavior:'smooth'})">مشاهده همه پلن‌ها</button>
+  `);
+}
+
+function showPromo() {
+  openModal("🏷️ تخفیف ویژه", `
+    <div class="promo-banner" style="margin:0">
+      <h3>🎄 تخفیف ویژه کریسمس</h3>
+      <p>پیشنهاد ویژه روی پلن‌های انتخابی پارسگاد.</p>
+    </div>
+    <button class="primary" onclick="closeModal();document.getElementById('plansSection').scrollIntoView({behavior:'smooth'})">مشاهده پلن‌ها</button>
+  `);
+}
+
+function showReports() {
+  openModal("📊 گزارش‌ها", `
+    <div class="info-row"><span>وضعیت اتصال</span><b style="color:#36d399">پایدار</b></div>
+    <div class="info-row"><span>سرعت دانلود</span><b>120 Mbps</b></div>
+    <div class="info-row"><span>سرعت آپلود</span><b>118 Mbps</b></div>
+    <div class="info-row"><span>پینگ</span><b>32 ms</b></div>
+    <p>این بخش نمایشی است و در نسخه نهایی باید به API سرور متصل شود.</p>
+  `);
+}
+
+function showLeaderboard() {
+  openModal("🏆 رتبه‌بندی", `
+    <div class="info-row"><span>1. DarkKing</span><b>12,500</b></div>
+    <div class="info-row"><span>2. AliVPN</span><b>9,800</b></div>
+    <div class="info-row"><span>3. Sara</span><b>8,450</b></div>
+    <div class="info-row"><span>4. Reza</span><b>7,200</b></div>
+  `);
+}
+
+function refreshPlans() {
+  toast("برای به‌روزرسانی پلن‌ها دوباره از ربات /start بزن.");
+}
+
+// ==================== ACTIONS ====================
+const actions = {
+  home: () => window.scrollTo({top:0, behavior:"smooth"}),
+  buy: () => document.getElementById("plansSection")?.scrollIntoView({behavior:"smooth", block:"start"}),
+  services: showServices,
+  lucky: showLucky,
+  missions: showMissions,
+  club: showClub,
+  referral: showReferral,
+  account: showAccount,
+  dealer: showDealer,
+  support: openSupport,
+  admin: openAdmin,
+  wallet: showWallet,
+  notifications: showNotifications,
+  categories: showCategories,
+  promo: showPromo,
+  reports: showReports,
+  leaderboard: showLeaderboard,
+  refreshPlans
+};
+
+document.addEventListener("click", event => {
+  const btn = event.target.closest("[data-action]");
+  if (!btn) return;
+  const action = actions[btn.dataset.action];
+  if (action) action();
 });
 
-function showPlans(vip) {
-  let list = plans;
-  if (vip) {
-    const special = plans.filter(p => /vip|ویژه/i.test(p[1]));
-    if (special.length) list = special;
-  }
-  sheet(`<h3>${vip ? "👑 بسته‌های ویژه" : "🛒 خرید VPN"}</h3>` + (list.map(([id, name, gb, price, days]) => `
-    <div class="plan"><div><b>${esc(name)}</b><small>${fa(gb)} گیگ • ${fa(days)} روز</small></div>
-    <button class="red" onclick="go('https://t.me/${BOT}?start=buy_${+id}')">${fa(price)} تومان</button></div>`).join("")
-    || "<p>بسته‌ای نیست. فروشگاه را از دکمه داخل ربات باز کن.</p>"));
-}
+document.getElementById("modalOverlay").addEventListener("click", event => {
+  if (event.target.id === "modalOverlay") closeModal();
+});
 
-// ---------- پنل مدیریت ----------
-function showAdmin() {
-  if (!isAdmin) return;
-  sheet(`<h3>⚙️ پنل مدیریت</h3><h4>دکمه‌های فعال</h4>` +
-    keys.map((k, i) => `<label class="row">${F[k]}<input type="checkbox" class="sw" data-i="${i}" ${(flags >> i) & 1 ? "checked" : ""}></label>`).join("") +
-    `<button class="red wide" onclick="saveFlags()">ذخیره دکمه‌ها</button><h4>بسته‌ها</h4>` +
-    plans.map(([id, name, gb, price, days]) => `
-      <div class="edit" id="e${+id}"><b>${esc(name)}</b>
-      <div><label>حجم<input inputmode="numeric" value="${+gb}"></label><label>روز<input inputmode="numeric" value="${+days}"></label><label>قیمت<input inputmode="numeric" value="${+price}"></label></div>
-      <button class="red" onclick="savePlan(${+id})">ذخیره</button> <button onclick="delPlan(this,${+id})">🗑 حذف</button></div>`).join("") +
-    `<h4>بسته جدید (در ربات بفرست)</h4><code dir="ltr">/addplan 20 30 170000 1 نام</code>`);
-}
-function saveFlags() {
-  let mask = 0;
-  document.querySelectorAll(".sw").forEach(s => { if (s.checked) mask |= 1 << s.dataset.i; });
-  go(`https://t.me/${BOT}?start=cfg_${mask}`);
-}
-function savePlan(id) {
-  const v = [...$("e" + id).querySelectorAll("input")].map(i => num(i.value));
-  if (v.includes("")) return toast("همه خانه‌ها را پر کن");
-  go(`https://t.me/${BOT}?start=edit_${id}_${v.join("_")}`);
-}
-function delPlan(btn, id) {
-  if (btn.dataset.sure) return go(`https://t.me/${BOT}?start=del_${id}`);
-  btn.dataset.sure = 1;
-  btn.textContent = "مطمئنی؟ دوباره بزن";
-}
+document.getElementById("adminOverlay").addEventListener("click", event => {
+  if (event.target.id === "adminOverlay") closeAdmin();
+});
 
-// ---------- کاربر، موزیک، عکس ----------
-if (user) {
-  $("name").textContent = user.first_name;
-  $("uid").textContent = "ID: " + user.id;
-  if (user.photo_url) { $("avatar").style.backgroundImage = `url("${user.photo_url}")`; $("avatar").textContent = ""; }
-}
-$("play").onclick = () => {
-  const a = $("music");
-  if (a.paused) a.play().then(() => $("play").textContent = "⏸").catch(() => toast("فایل music.mp3 اضافه نشده"));
-  else { a.pause(); $("play").textContent = "▶"; }
-};
-Object.assign(new Image(), {onerror: () => toast("فایل design.jpg پیدا نشد"), src: "design.jpg"});
+document.getElementById("musicBtn").addEventListener("click", () => {
+  toast("پخش موزیک در نسخه نهایی قابل فعال‌سازی است.");
+});
 
-// ---------- برف ----------
-const cv = $("cv"), cx = cv.getContext("2d");
-let flakes = [];
-function resize() {
-  cv.width = innerWidth; cv.height = innerHeight;
-  flakes = Array.from({length: 90}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height,
-    r: Math.random() * 2.5 + .8, s: Math.random() * .9 + .4}));
+// ==================== INIT ====================
+renderUser();
+renderPlans();
+applyToggles();
+
+if (plans.length === 0) {
+  toast("این صفحه را از دکمه فروشگاه داخل ربات باز کن.");
 }
-function fall(t) {
-  cx.clearRect(0, 0, cv.width, cv.height);
-  cx.fillStyle = "#fffc";
-  for (const f of flakes) {
-    f.y += f.s;
-    f.x += Math.sin(t / 900 + f.r * 9) * .4;
-    if (f.y > cv.height) { f.y = -4; f.x = Math.random() * cv.width; }
-    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill();
-  }
-  requestAnimationFrame(fall);
-}
-addEventListener("resize", resize);
-resize();
-requestAnimationFrame(fall);
 </script>
 </body>
 </html>
