@@ -1319,7 +1319,37 @@ async def on_start(app):
         log.exception("Could not send startup message")
 
 
-def main():
+def main():# ---------- پنل مدیریت مینی‌اپ ----------
+def panel_db(sql, *args):
+    con = sqlite3.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shop.db"), timeout=30)
+    try:
+        with con:
+            con.execute("CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT)")
+            cur = con.execute(sql, args)
+            return cur.fetchall(), cur.rowcount
+    finally:
+        con.close()
+
+panel_old_shop_url = shop_url
+def shop_url():
+    rows, _ = panel_db("SELECT v FROM settings WHERE k='flags'")
+    return panel_old_shop_url() + (f"&f={rows[0][0]}" if rows else "")
+
+panel_old_start = start
+async def start(update, context):
+    cmd, *nums = (context.args[0] if context.args else "").split("_")
+    if cmd not in ("cfg", "edit", "del") or update.effective_user.id != ADMIN:
+        return await panel_old_start(update, context)
+    n = 0
+    if all(x.isdigit() for x in nums):
+        v = [int(x) for x in nums]
+        if cmd == "cfg" and len(v) == 1:
+            _, n = panel_db("INSERT OR REPLACE INTO settings VALUES('flags',?)", str(v[0]))
+        elif cmd == "edit" and len(v) == 4 and v[2] > 0 and v[3] > 0:
+            _, n = panel_db("UPDATE plans SET gb=?, days=?, price=? WHERE id=?", v[1], v[2], v[3], v[0])
+        elif cmd == "del" and len(v) == 1:
+            _, n = panel_db("UPDATE plans SET active=0 WHERE id=?", v[0])
+    await update.effective_message.reply_text("✅ ذخیره شد." if n else "❌ ذخیره نشد.", reply_markup=menu())
     if not TOKEN:
         raise SystemExit("BOT_TOKEN تنظیم نشده است")
 
