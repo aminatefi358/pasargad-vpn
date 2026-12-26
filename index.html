@@ -2,65 +2,330 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PasargadVPN</title>
-<script async src="https://telegram.org/js/telegram-web-app.js"
-  onload="Telegram.WebApp.ready(); Telegram.WebApp.expand()"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PASARGAD VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing:border-box }
-  body { margin:0; padding:24px 16px; min-height:100vh; color:#fff3e7; text-align:center;
-         font-family:Tahoma,sans-serif; background:radial-gradient(ellipse at top,#461225,#10070c 65%) }
-  h1 { margin:8px 0; color:#e8bd71; font-size:24px }
-  p { color:#cbb0ba; font-size:14px }
-  .logo { font-size:48px }
-  .card { margin:14px 0; padding:18px; border:1px solid #593044; border-radius:18px; background:#241019 }
-  .name { font-size:17px; font-weight:bold }
-  .price { color:#e8bd71; font-size:19px; font-weight:bold }
-  button { width:100%; padding:14px; border:0; border-radius:12px; background:#b9284b;
-           color:#fff; font:bold 15px Tahoma,sans-serif }
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:#070918 radial-gradient(ellipse at top,#1b2354,#070918 70%);color:#fff;font-family:Vazirmatn,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+canvas{position:fixed;top:0;left:0;pointer-events:none;z-index:40}
+.wrap{direction:ltr;max-width:900px;margin:auto;display:flex;gap:8px;padding:8px}
+aside,main,.sheet{direction:rtl}
+aside{position:fixed;z-index:30;top:0;bottom:0;left:0;width:250px;overflow-y:auto;background:#0a0d22;border-right:1px solid #33406e;padding:8px;transform:translateX(-105%);transition:.3s}
+aside.open{transform:none}
+#shade{position:fixed;inset:0;background:#000a;z-index:29}
+main{flex:1;min-width:0}
+@media(min-width:700px){aside{position:static;transform:none;width:240px;flex:none}#menuBtn{display:none}}
+.art{width:100%;border-radius:14px}
+.b{position:relative;display:block;width:100%;border-radius:12px;transition:.15s}
+.b:active{transform:scale(.95);filter:brightness(1.3)}
+.off{filter:grayscale(1) brightness(.5)}
+.b.off::after{content:"🔒";position:absolute;top:3px;right:5px;font-size:12px}
+#side{display:grid;gap:5px;margin:8px 0}
+header{direction:ltr;display:flex;align-items:center;gap:8px;padding:4px 2px 10px}
+header button{font-size:20px}
+#avatar{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #c9a06a;background:#111 center/cover;display:grid;place-items:center}
+.who{margin-right:auto;min-width:0;font-size:14px}
+.who small{display:block;opacity:.7;font-size:11px}
+.ver{display:inline-block;background:#8b5cf6;border-radius:50%;font-size:9px;width:14px;text-align:center}
+header .pill{border:1px solid #b98a55;border-radius:20px;padding:3px 10px;font-size:13px}
+.ice{position:relative}
+.ice::before{content:"";position:absolute;z-index:1;left:10px;right:10px;top:-3px;height:14px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='14'%3E%3Cpath fill='%23eef6ff' d='M0 0H90V4Q84 7 78 4L76 11L73 4Q64 6 55 3L52 14L49 4Q40 7 31 4L29 9L26 4Q17 6 12 4L10 12L7 4Q3 6 0 4Z'/%3E%3C/svg%3E") repeat-x}
+.card{background:linear-gradient(160deg,#151a38,#080a18);border:1px solid #b98a55;border-radius:16px;box-shadow:0 0 12px #e7a95c44;padding:8px}
+.red{background:linear-gradient(#ff2d4f,#8d0620);border:1px solid #ff7a8c;border-radius:20px;padding:6px 12px;box-shadow:0 0 10px #ff1f4b88;font-weight:700;font-size:12px}
+.banner{position:relative}
+#play{position:absolute;left:44.3%;top:79.9%;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%;background:#d9163a;font-size:11px}
+.status{direction:ltr;display:grid;grid-template-columns:2.1fr 1fr;gap:6px;margin-top:10px;font-size:11px}
+.status>div{direction:rtl;min-width:0}
+.info{display:flex;align-items:center;gap:6px}
+.info>div:first-child{flex:1}
+#badge{width:34%;flex:none}
+h3{font-size:14px}
+.status b{color:#4dff7c}
+.bar{height:6px;border-radius:6px;background:#3a3f55;margin:6px 0}
+.speed .red{width:100%;margin-top:4px;padding:4px;font-size:10px}
+#tiles{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}
+.promo{direction:ltr;display:grid;grid-template-columns:1.35fr 1fr;gap:6px;font-size:11px}
+.promo .card{direction:rtl;display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:right}
+.promo .art{width:40%;flex:none}
+.promo h4{color:#ffd54a;font-size:11px}
+.promo .red{display:inline-block;margin-top:3px;font-size:9px;padding:2px 7px}
+#nav{direction:ltr;display:flex;position:sticky;bottom:4px;z-index:20;margin-top:10px;background:#080a18;border-radius:16px;overflow:hidden}
+#modal{position:fixed;inset:0;background:#000b;z-index:35;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:500px;max-height:85vh;overflow-y:auto;background:#10142e;border:1px solid #b98a55;border-radius:22px 22px 0 0;padding:18px}
+.sheet h3{color:#ffd27a;margin-bottom:10px}
+.sheet h4{margin:16px 0 6px}
+.x{float:left;font-size:18px}
+.plan,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #2a3160;font-size:13px}
+.plan small{display:block;opacity:.7}
+.wide{width:100%;margin-top:12px;padding:10px}
+.edit{border:1px solid #2a3160;border-radius:12px;padding:8px;margin-bottom:8px;font-size:12px}
+.edit div{display:flex;gap:6px;margin:6px 0}
+.edit label{flex:1;min-width:0}
+.edit input{width:100%;background:#080a18;border:1px solid #39427a;border-radius:8px;padding:5px;direction:ltr}
+.sw{width:20px;height:20px;accent-color:#e11d48}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#341329;border:1px solid #ffd27a;border-radius:12px;padding:9px 16px;font-size:12px;z-index:50}
 </style>
 </head>
 <body>
-<div class="logo">🛡️</div>
-<h1>PASARGAD VPN</h1>
-<p>بسته موردنظرت را انتخاب کن</p>
-<div id="list"></div>
+<canvas id="cv"></canvas>
+<div id="shade" hidden></div>
+
+<div class="wrap">
+ <aside>
+  <div class="art" id="logo"></div>
+  <div id="side"></div>
+  <div class="art" id="mascot"></div>
+ </aside>
+
+ <main>
+  <header>
+   <div id="avatar">👤</div>
+   <div class="who"><b id="name" dir="auto">کاربر</b> <span class="ver">✓</span><small id="uid"></small></div>
+   <button class="pill" data-f="wallet">💎 ۰ ＋</button>
+   <button data-f="wallet">👛</button>
+   <button onclick="toast('اعلان جدیدی نداری')">🔔</button>
+   <button id="menuBtn">⋮</button>
+  </header>
+
+  <div class="banner">
+   <div class="art ice" id="banner"></div>
+   <button id="play">▶</button>
+  </div>
+
+  <section class="status">
+   <div class="card ice info">
+    <div>
+     <h3>🛡️ وضعیت سرویس</h3>
+     <p>حجم باقی‌مانده: <b>—</b></p>
+     <p>زمان باقی‌مانده: <b>—</b></p>
+     <div class="bar"></div>
+     <small>🗓 تاریخ انقضا: —</small>
+    </div>
+    <div class="art" id="badge"></div>
+   </div>
+   <div class="card ice speed">
+    <p>⬇️ دانلود <b>—</b></p>
+    <p>⬆️ آپلود <b>—</b></p>
+    <p>📱 دستگاه مجاز <b>—</b></p>
+    <button class="red" data-f="services">مشاهده جزئیات ›</button>
+   </div>
+  </section>
+
+  <div id="tiles"></div>
+
+  <section class="promo">
+   <button class="card ice" data-f="buy">
+    <div><h4>تخفیف ویژه کریسمس</h4>بسته‌ها را ببین<br><span class="red">همین حالا خرید کن ⏰</span></div>
+    <div class="art" id="car"></div>
+   </button>
+   <div class="card ice">
+    <p>به دنیای<br>PASARGAD VPN<br>❤️ خوش آمدید</p>
+    <div class="art" id="hacker"></div>
+   </div>
+  </section>
+
+  <nav id="nav"></nav>
+ </main>
+</div>
+
+<div id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" hidden></div>
+<audio id="music" src="music.mp3" loop></audio>
+
 <script>
+const BOT = "PasargadVPN_Fast_bot", ADMIN_ID = 5161088466;
+const W = 1203, H = 1308;   // اندازه عکس طرح
+const $ = id => document.getElementById(id);
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+const inTg = !!tg && tg.platform !== "unknown";
+const user = tg?.initDataUnsafe?.user;
+const isAdmin = user?.id === ADMIN_ID;
+const params = new URLSearchParams(location.search);
+const SUPPORT = params.get("s") || "";
+
+const F = {buy:"خرید VPN", services:"سرویس‌های من", wheel:"گردونه شانس", missions:"مأموریت‌ها",
+  club:"باشگاه مشتریان", invite:"معرفی دوستان", support:"پشتیبانی", account:"حساب کاربری",
+  agent:"پنل نمایندگی", vip:"بسته‌های VIP", discount:"تخفیف ویژه", league:"مسابقات و لیگ‌ها",
+  reports:"گزارش‌ها", wallet:"کیف پول", prizes:"جوایز", rank:"رتبه‌بندی"};
+const keys = Object.keys(F);
+const flags = params.has("f") ? +params.get("f") : (1 << keys.length) - 1;
+const isOn = k => !(k in F) || ((flags >> keys.indexOf(k)) & 1);
+
 let plans = [];
 try {
-  plans = JSON.parse(new URLSearchParams(location.search).get('p') || '[]');
+  const b64 = (params.get("p") || "").replace(/-/g, "+").replace(/_/g, "/");
+  plans = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
 } catch (e) {}
 
-const list = document.getElementById('list');
+const fa = n => (+n).toLocaleString("fa-IR");
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const num = s => s.replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g, "");
 
-function add(parent, tag, className, text) {
-  const el = document.createElement(tag);
-  el.className = className;
-  el.textContent = text;
-  parent.append(el);
-  return el;
+// ---------- برش از عکس طرح ----------
+function crop(el, x, y, w, h) {
+  Object.assign(el.style, {
+    aspectRatio: `${w}/${h}`,
+    backgroundImage: "url(design.jpg)",
+    backgroundSize: `${W / w * 100}% ${H / h * 100}%`,
+    backgroundPosition: `${x / (W - w) * 100}% ${y / (H - h) * 100}%`
+  });
+}
+function add(box, key, x, y, w, h) {
+  const b = document.createElement("button");
+  b.className = "b";
+  b.dataset.f = key;
+  b.setAttribute("aria-label", F[key] || key);
+  crop(b, x, y, w, h);
+  if (box.id === "nav") b.style.flex = `${w} 1 0`;
+  box.appendChild(b);
 }
 
-function buy(id) {
-  const data = String(id);
-  if (window.Telegram?.WebApp?.initData) {
-    Telegram.WebApp.sendData(data);
-  } else if (window.TelegramWebviewProxy) {
-    TelegramWebviewProxy.postEvent('web_app_data_send', JSON.stringify({ data }));
+crop($("logo"), 5, 0, 310, 385);
+crop($("mascot"), 0, 1002, 316, 306);
+crop($("banner"), 327, 99, 869, 411);
+crop($("badge"), 335, 512, 222, 228);
+crop($("car"), 326, 1040, 250, 142);
+crop($("hacker"), 830, 1040, 165, 142);
+
+[["home",418,54],["buy",482,50],["services",536,50],["wheel",590,50],["missions",644,50],["club",698,50],
+ ["invite",751,49],["support",803,48],["account",853,48],["agent",903,48],["admin",953,49]]
+  .forEach(([k, y, h]) => { if (k !== "admin" || isAdmin) add($("side"), k, 22, y, 280, h); });
+
+[["vip",320,779],["invite",537,779],["discount",753,779],["wheel",975,779],
+ ["league",320,903],["missions",537,903],["invite",753,903],["support",975,903]]
+  .forEach(([k, x, y]) => add($("tiles"), k, x, y, 216, 118));
+
+[["home",342,180],["reports",522,154],["wallet",676,166],["prizes",842,164],["rank",1006,186]]
+  .forEach(([k, x, w]) => add($("nav"), k, x, 1196, w, 104));
+
+document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("off", !isOn(el.dataset.f)));
+
+// ---------- عملکرد دکمه‌ها ----------
+const aside = document.querySelector("aside");
+function closeMenu() { aside.classList.remove("open"); $("shade").hidden = true; }
+$("menuBtn").onclick = () => { aside.classList.add("open"); $("shade").hidden = false; };
+$("shade").onclick = closeMenu;
+
+function sheet(html) {
+  $("sheet").innerHTML = `<button class="x" onclick="closeSheet()">✕</button>` + html;
+  $("modal").hidden = false;
+}
+function closeSheet() { $("modal").hidden = true; }
+$("modal").onclick = e => { if (e.target === $("modal")) closeSheet(); };
+
+let timer;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(timer);
+  timer = setTimeout(() => $("toast").hidden = true, 2500);
+}
+function go(url) {
+  if (!inTg) return window.open(url, "_blank");
+  tg.openTelegramLink(url);
+  setTimeout(() => tg.close(), 300);
+}
+function back() { inTg ? tg.close() : go("https://t.me/" + BOT); }
+
+function act(k) {
+  closeMenu();
+  tg?.HapticFeedback?.impactOccurred("light");
+  if (!isOn(k)) return toast("این بخش فعلاً غیرفعال است");
+  if (k === "home") return window.scrollTo({top: 0, behavior: "smooth"});
+  if (k === "buy" || k === "vip") return showPlans(k === "vip");
+  if (k === "services") return sheet(`<h3>📦 سرویس‌های من</h3><p>لینک و وضعیت سفارش‌ها در ربات، دکمه «سفارش‌های من» است.</p><button class="red wide" onclick="back()">بازگشت به ربات</button>`);
+  if (k === "invite") return go("https://t.me/share/url?url=" + encodeURIComponent("https://t.me/" + BOT) + "&text=" + encodeURIComponent("PASARGAD VPN"));
+  if (k === "support") return SUPPORT ? go("https://t.me/" + SUPPORT) : toast("آیدی پشتیبانی تنظیم نشده");
+  if (k === "account") return sheet(`<h3>👤 حساب کاربری</h3><p>${esc(user?.first_name || "کاربر")}</p><p>آیدی: ${user?.id || "—"}</p>`);
+  if (k === "admin") return showAdmin();
+  toast(F[k] + " به‌زودی فعال می‌شود");
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-f]");
+  if (el) act(el.dataset.f);
+});
+
+function showPlans(vip) {
+  let list = plans;
+  if (vip) {
+    const special = plans.filter(p => /vip|ویژه/i.test(p[1]));
+    if (special.length) list = special;
   }
+  sheet(`<h3>${vip ? "👑 بسته‌های ویژه" : "🛒 خرید VPN"}</h3>` + (list.map(([id, name, gb, price, days]) => `
+    <div class="plan"><div><b>${esc(name)}</b><small>${fa(gb)} گیگ • ${fa(days)} روز</small></div>
+    <button class="red" onclick="go('https://t.me/${BOT}?start=buy_${+id}')">${fa(price)} تومان</button></div>`).join("")
+    || "<p>بسته‌ای نیست. فروشگاه را از دکمه داخل ربات باز کن.</p>"));
 }
 
-if (!plans.length) {
-  add(list, 'p', '', 'این صفحه را از دکمه «فروشگاه» داخل ربات باز کن.');
+// ---------- پنل مدیریت ----------
+function showAdmin() {
+  if (!isAdmin) return;
+  sheet(`<h3>⚙️ پنل مدیریت</h3><h4>دکمه‌های فعال</h4>` +
+    keys.map((k, i) => `<label class="row">${F[k]}<input type="checkbox" class="sw" data-i="${i}" ${(flags >> i) & 1 ? "checked" : ""}></label>`).join("") +
+    `<button class="red wide" onclick="saveFlags()">ذخیره دکمه‌ها</button><h4>بسته‌ها</h4>` +
+    plans.map(([id, name, gb, price, days]) => `
+      <div class="edit" id="e${+id}"><b>${esc(name)}</b>
+      <div><label>حجم<input inputmode="numeric" value="${+gb}"></label><label>روز<input inputmode="numeric" value="${+days}"></label><label>قیمت<input inputmode="numeric" value="${+price}"></label></div>
+      <button class="red" onclick="savePlan(${+id})">ذخیره</button> <button onclick="delPlan(this,${+id})">🗑 حذف</button></div>`).join("") +
+    `<h4>بسته جدید (در ربات بفرست)</h4><code dir="ltr">/addplan 20 30 170000 1 نام</code>`);
+}
+function saveFlags() {
+  let mask = 0;
+  document.querySelectorAll(".sw").forEach(s => { if (s.checked) mask |= 1 << s.dataset.i; });
+  go(`https://t.me/${BOT}?start=cfg_${mask}`);
+}
+function savePlan(id) {
+  const v = [...$("e" + id).querySelectorAll("input")].map(i => num(i.value));
+  if (v.includes("")) return toast("همه خانه‌ها را پر کن");
+  go(`https://t.me/${BOT}?start=edit_${id}_${v.join("_")}`);
+}
+function delPlan(btn, id) {
+  if (btn.dataset.sure) return go(`https://t.me/${BOT}?start=del_${id}`);
+  btn.dataset.sure = 1;
+  btn.textContent = "مطمئنی؟ دوباره بزن";
 }
 
-for (const [id, name, gb, price] of plans) {
-  const card = add(list, 'div', 'card', '');
-  add(card, 'div', 'name', name);
-  add(card, 'p', '', gb.toLocaleString('fa-IR') + ' گیگابایت');
-  add(card, 'p', 'price', price.toLocaleString('fa-IR') + ' تومان');
-  add(card, 'button', '', 'خرید').onclick = () => buy(id);
+// ---------- کاربر، موزیک، عکس ----------
+if (user) {
+  $("name").textContent = user.first_name;
+  $("uid").textContent = "ID: " + user.id;
+  if (user.photo_url) { $("avatar").style.backgroundImage = `url("${user.photo_url}")`; $("avatar").textContent = ""; }
 }
+$("play").onclick = () => {
+  const a = $("music");
+  if (a.paused) a.play().then(() => $("play").textContent = "⏸").catch(() => toast("فایل music.mp3 اضافه نشده"));
+  else { a.pause(); $("play").textContent = "▶"; }
+};
+Object.assign(new Image(), {onerror: () => toast("فایل design.jpg پیدا نشد"), src: "design.jpg"});
+
+// ---------- برف ----------
+const cv = $("cv"), cx = cv.getContext("2d");
+let flakes = [];
+function resize() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  flakes = Array.from({length: 90}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height,
+    r: Math.random() * 2.5 + .8, s: Math.random() * .9 + .4}));
+}
+function fall(t) {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = "#fffc";
+  for (const f of flakes) {
+    f.y += f.s;
+    f.x += Math.sin(t / 900 + f.r * 9) * .4;
+    if (f.y > cv.height) { f.y = -4; f.x = Math.random() * cv.width; }
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill();
+  }
+  requestAnimationFrame(fall);
+}
+addEventListener("resize", resize);
+resize();
+requestAnimationFrame(fall);
 </script>
 </body>
 </html>
